@@ -85,7 +85,12 @@ register_command("update punchh business set",
 register_command("list punchh businesses" , punchh_business_controller.list_punchh_businesses_handler, 
                                  punchh_business_controller.help_list_punchh_businesses_handler)   
 register_command("show punchh business" , punchh_business_controller.show_punchh_business_handler, 
-                                 punchh_business_controller.help_show_punchh_business_handler)                      
+                                 punchh_business_controller.help_show_punchh_business_handler)
+register_command("create user", 
+                 user_controller.create_user_handler, 
+                 user_controller.help_create_user_handler)
+register_command("list users" , user_controller.list_users_handler, 
+                                 user_controller.help_list_users_handler)                
 register_command("save db", db_controller.save_db_handler, db_controller.help_save_db_handler)
 register_command("initialize db", db_controller.initialize_db_handler, db_controller.help_initialize_db_handler)
 
