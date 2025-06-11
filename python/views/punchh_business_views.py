@@ -64,7 +64,7 @@ def help_create_punchh_business_view(**params) -> str:
 
         Parameters: These are the mandatory  parameters for using a Punchh business, but to create
                     a one only the name is mandatory. The rest of the parameters can be configured 
-                    with a "update punchh business set" command:
+                    with a "update punchh business" command:
             MANDATORY 
                 name - This is the name of a Punchh business. e.g. <name> could be "MS2". 
             OPTIONAL
@@ -187,19 +187,19 @@ def show_punchh_business_error_view(**params) -> str:
             show_punchh_business_error_view() - Must pass an argument like 'error=<some string>'
         '''
 
-def help_update_punchh_business_set_view(**params) -> str:
+def help_update_punchh_business_view(**params) -> str:
     return '''
         Description: Update a local reference to a Punchh business. In Punchh, it could be on MS1, MS2, or a
                      dedicated Punchh business or a big customer. This call does not update anything on the Punchh
                      dashboard. 
-        Syntax: update punchh business set <parameter_name>=<parameter_value> ...
+        Syntax: update punchh business <parameter_name>=<parameter_value> ...
                 (many <parameter_name=parameter_value> pairs are possible. They are listed below).
 
         Parameters: These are the mandatory and optional parameters for a Punchh business, but to create
                     a Punchh business, only the name is mandatory. The rest of the parameters can be configured 
-                    with a "update punchh business set" command:
+                    with a "update punchh business" command:
             MANDATORY 
-                name - This is the name of a Punchh business.
+                where_name - This is the name of a Punchh business.
             OPTIONAL - At least one of these should be there in the parameter list. 
                 dashboard_url - This is the URL of the Punchh dashboard
                 mobile_punchh_url - This is the URL with which to access Punchh Mobile APIs.
@@ -212,3 +212,39 @@ def help_update_punchh_business_set_view(**params) -> str:
         Output:  TODO 
             
     '''
+
+def update_punchh_business_view(**params) -> str:
+    print("update_punchh_business_view()")
+    if ('result' in params) :
+        if params['result']['status'] == "failed" :
+            return f'''
+                update punchh business {params} failed.
+
+                Error: 
+                {params}
+
+            '''
+        
+        if params['result']['status'] == "success" :
+            return f'''
+                Punchh business successfully updated 
+                {params}
+
+            '''            
+
+    else:
+        return f'''
+            create_punchh_business_view() - params: {params}
+        '''
+
+def update_punchh_business_error_view(**params) -> str: 
+    if params and ('error' in params):
+        return f'''
+            update_punchh_business_error_view() : {params['error']}
+
+            {help_update_punchh_business_view()}
+        '''
+    else:
+        return '''
+            update_punchh_business_error() - Must pass an argument like 'error=<some string>'
+        '''

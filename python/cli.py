@@ -79,9 +79,9 @@ def help_handler():
 register_command("create punchh business", 
                  punchh_business_controller.create_punchh_business_handler, 
                  punchh_business_controller.help_create_punchh_business_handler)
-register_command("update punchh business set", 
-                 punchh_business_controller.update_punchh_business_set_handler, 
-                 punchh_business_controller.help_update_punchh_business_set_handler)
+register_command("update punchh business", 
+                 punchh_business_controller.update_punchh_business_handler, 
+                 punchh_business_controller.help_update_punchh_business_handler)
 register_command("list punchh businesses" , punchh_business_controller.list_punchh_businesses_handler, 
                                  punchh_business_controller.help_list_punchh_businesses_handler)   
 register_command("show punchh business" , punchh_business_controller.show_punchh_business_handler, 

@@ -96,25 +96,35 @@ def help_show_punchh_business_handler():
     print(punchh_business_views.help_show_punchh_business_view())
 
 
-def update_punchh_business_set_handler(params):
-    if (isinstance(params, list))   and (len(params) == 2) and (params[0][0]=='name')  and (params[1][0]=='platform_punchh_url'): 
-        db = punchh_business_model.StackDB('/app/python/db/data/oi_tool.db')
-        result = db.create_stack(name=params[0][1], platform_punchh_url=params[1][1])
+def update_punchh_business_handler(params):
+    db_file_name = os.environ['DBFILE']
+    punchh_business_db = punchh_business_model.PunchhBusinessDB(db_file_name)
+    if (isinstance(params, list))   and (len(params) >= 2) : 
+        params_dict = dict(params)
 
-        print(f"DEBUG: just created stack with result: {result}")
+        where_name               = params_dict['where_name'] if "where_name" in params_dict.keys() else None
+        dashboard_url            = params_dict['dashboard_url'] if "dashboard_url" in params_dict.keys() else None
+        mobile_punchh_url        = params_dict['mobile_punchh_url'] if "mobile_punchh_url" in params_dict.keys() else None
+        oo_punchh_url            = params_dict['oo_punchh_url'] if "oo_punchh_url" in params_dict.keys() else None
+        par_identity_service_url = params_dict['par_identity_service_url'] if "par_identity_service_url" in params_dict.keys() else None
+        punchh_oauth_client_id   = params_dict['punchh_oauth_client_id'] if "punchh_oauth_client_id" in params_dict.keys() else None
+        punchh_oauth_secret      = params_dict['punchh_oauth_secret'] if "punchh_oauth_secret" in params_dict.keys() else None
 
+        result = punchh_business_db.update_punchh_business(where_name=where_name, dashboard_url=dashboard_url, 
+                                                           mobile_punchh_url=mobile_punchh_url, oo_punchh_url=oo_punchh_url,
+                                                           par_identity_service_url=par_identity_service_url, 
+                                                           punchh_oauth_client_id=punchh_oauth_client_id, punchh_oauth_secret=punchh_oauth_secret)
+        
         if result['status'] == 'success':
-            print(punchh_business_views.create_punchh_business_view(status="success", 
-                                                name=params[0][1], 
-                                                platform_punchh_url=params[1][1], 
-                                                message=result['message']) 
-                )
+            print(punchh_business_views.update_punchh_business_view(result=result, params=params))
         else:
-            print(punchh_business_views.create_punchh_business_error_view(error=result['error_message']))
-    else:
-        print(punchh_business_views.create_punchh_business_error_view(error="Incorrect CLI parameters"))
+            print(punchh_business_views.update_punchh_business_error_view(error=result['error_message']))
+    else: 
+        print(punchh_business_views.update_punchh_business_error_view(error="Incorrect CLI parameters"))
 
 
+# update punchh business where_name=GGG1 punchh_oauth_client_id=aaYYaaYY punchh_oauth_secret=XXYYXXYYSecret
 
-def help_update_punchh_business_set_handler():
-    print(punchh_business_views.help_update_punchh_business_set_view())
+
+def help_update_punchh_business_handler():
+    print(punchh_business_views.help_update_punchh_business_view())

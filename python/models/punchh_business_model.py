@@ -47,35 +47,33 @@ class PunchhBusinessDB:
         except sqlite3.Error as e:
             return {"status": "failed", "error_message": str(e)}
 
-    def update_punchh_business(self, punchh_business_id, name=None, dashboard_url=None, mobile_punchh_url=None, oo_punchh_url=None,
+    def update_punchh_business(self, where_name=None, dashboard_url=None, mobile_punchh_url=None, oo_punchh_url=None,
                                par_identity_service_url=None, punchh_oauth_client_id=None, punchh_oauth_secret=None ):
         try:
-            if name:
-                self.cursor.execute('UPDATE punchh_businesses SET name = ? WHERE id = ?', 
-                                    (name, punchh_business_id))
             if dashboard_url:
-                self.cursor.execute('UPDATE punchh_businesses SET dashboard_url = ? WHERE id = ?', 
-                                    (dashboard_url, punchh_business_id))
+                self.cursor.execute('UPDATE punchh_businesses SET dashboard_url = ? WHERE name = ?', 
+                                    (dashboard_url, where_name))
             if mobile_punchh_url:
-                self.cursor.execute('UPDATE punchh_businesses SET mobile_punchh_url = ? WHERE id = ?', 
-                                    (mobile_punchh_url, punchh_business_id))
+                self.cursor.execute('UPDATE punchh_businesses SET mobile_punchh_url = ? WHERE name = ?', 
+                                    (mobile_punchh_url, where_name))
             if oo_punchh_url:
-                self.cursor.execute('UPDATE punchh_businesses SET oo_punchh_url = ? WHERE id = ?', 
-                                    (oo_punchh_url, punchh_business_id))
+                self.cursor.execute('UPDATE punchh_businesses SET oo_punchh_url = ? WHERE name = ?', 
+                                    (oo_punchh_url, where_name))
             if par_identity_service_url:
-                self.cursor.execute('UPDATE punchh_businesses SET par_identity_service_url = ? WHERE id = ?', 
-                                    (par_identity_service_url, punchh_business_id))
+                self.cursor.execute('UPDATE punchh_businesses SET par_identity_service_url = ? WHERE name = ?', 
+                                    (par_identity_service_url, where_name))
             if punchh_oauth_client_id:
-                self.cursor.execute('UPDATE punchh_businesses SET punchh_oauth_client_id = ? WHERE id = ?', 
-                                    (punchh_oauth_client_id, punchh_business_id))
+                self.cursor.execute('UPDATE punchh_businesses SET punchh_oauth_client_id = ? WHERE name = ?', 
+                                    (punchh_oauth_client_id, where_name))
             if punchh_oauth_secret:
-                self.cursor.execute('UPDATE punchh_businesses SET punchh_oauth_secret = ? WHERE id = ?', 
-                                    (punchh_oauth_secret, punchh_business_id))                
+                self.cursor.execute('UPDATE punchh_businesses SET punchh_oauth_secret = ? WHERE name = ?', 
+                                    (punchh_oauth_secret, where_name))                
             
             self.conn.commit() # TODO This might not work. Might have to do a conn.commit() after each curosor.execute()
             return {"status": "success", "result": "punchh_business updated successfully"}
         except sqlite3.Error as e:
             return {"status": "failed", "error_message": str(e)}
+
 
     def delete_punchh_business(self, punchh_business_id):
         try:
