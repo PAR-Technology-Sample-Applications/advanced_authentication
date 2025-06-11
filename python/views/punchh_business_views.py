@@ -133,15 +133,59 @@ def help_list_punchh_businesses_view(**params) -> str:
 def help_show_punchh_business_view(**params) -> str:
     return '''
         Description: Show details of a Punchh businesses with a particular name
-        Syntax: show punchh business name=<punchh_business_name>
+        Syntax: show punchh business id=<punchh_business_id>
 
         Parameters: These are the mandatory and optional parameters for creating a Punchh business:
             MANDATORY 
-                name - Results will be filtered for a name like the <punchh_business_name> string. 
+                punchh_business_id - Results will be filtered for a name like the <punchh_business_name> string. 
                 
         Output:  TODO 
             
     '''
+
+def show_punchh_business_view(**params) -> str:
+    print(f"show_punchh_business_view(): {params}")
+    result = params['result']
+
+    if result['status'] == 'success':
+        print(result)
+        result_data = result['result']
+        
+        return f'''
+    Punchh Business:
+        id: {result_data[0]} 
+        name: {result_data[1]}
+        dashboard_url: {result_data[2]}
+        mobile_punchh_url: {result_data[3]}
+        oo_punchh_url:{result_data[4]} 
+        par_identity_service_url: {result_data[5]}
+        punchh_oauth_client_id: {result_data[6]} 
+        punchh_oauth_secret: {result_data[7]}
+
+
+'''
+
+
+    else:
+        print(result)
+
+
+
+
+def show_punchh_business_error_view(**params) -> str: 
+
+    print(f"show_punchh_business_error_view(): {params}")
+
+    if params and ('error' in params):
+        return f'''
+            create_punchh_business_error: {params['error']}
+
+            {help_create_punchh_business_view()}
+        '''
+    else:
+        return '''
+            show_punchh_business_error_view() - Must pass an argument like 'error=<some string>'
+        '''
 
 def help_update_punchh_business_set_view(**params) -> str:
     return '''
