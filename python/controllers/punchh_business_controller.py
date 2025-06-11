@@ -45,16 +45,19 @@ def help_create_punchh_business_handler():
     print(punchh_business_views.help_create_punchh_business_view())
 
 def list_punchh_businesses_handler(params):
+    db_file_name = os.environ['DBFILE']
+    punchh_business_db = punchh_business_model.PunchhBusinessDB(db_file_name)
+
     if (isinstance(params, list)) : 
-        db = punchh_business_model.StackDB('/app/python/db/data/oi_tool.db')
+        punchh_business_db = punchh_business_model.PunchhBusinessDB(db_file_name)
         if (len(params) == 1) and (params[0][0] == 'query') :
-            result = db.list_stacks(query=params[0][1])
+            result = punchh_business_db.list_punchh_business(query=params[0][1])
         else:
-            result = db.list_stacks()
+            result = punchh_business_db.list_punchh_business()
 
 
         if result['status'] == 'success':
-            print(punchh_business_views.list_stacks_view(status="success", 
+            print(punchh_business_views.list_punchh_businesses_view(status="success", 
                                                result=result['result'], 
                                                message=result['message']) 
                 )
@@ -68,12 +71,13 @@ def help_list_punchh_businesses_handler():
 
 
 def show_punchh_business_handler(params):
+    db_file_name = os.environ['DBFILE']
+    punchh_business_db = punchh_business_model.PunchhBusinessDB(db_file_name)
     if (isinstance(params, list)) : 
-        db = punchh_business_model.StackDB('/app/python/db/data/oi_tool.db')
         if (len(params) == 1) and (params[0][0] == 'query') :
-            result = db.list_stacks(query=params[0][1])
+            result = punchh_business_db.list_stacks(query=params[0][1])
         else:
-            result = db.list_stacks()
+            result = punchh_business_db.list_stacks()
 
 
         if result['status'] == 'success':

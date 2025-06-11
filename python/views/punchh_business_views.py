@@ -17,7 +17,7 @@ def schema_punchh_business_view(**params) -> str:
     return f'''
         The 'punchh business' object has the following attributes:
         - id - This is the unique id of the Punchh business in this application. 
-        - name - This is the name of the stack. e.g. 'MS2'. This name must be unique in this program. 
+        - name - This is the unique name of the Punchh business. 
         - oo_punchh_url - This is the URL to access Punchh Online Ordering APIs. 
         - mobile_punchh_url - This is the URL to access Punchh Mobile APIs
         - par_identity_service_url - This is the URL for Advanced Authentication
@@ -82,10 +82,13 @@ def help_create_punchh_business_view(**params) -> str:
 
 
 def list_punchh_businesses_view(**params) -> str:
+
+    print(f"list_punchh_businesses_view(): {params}")
+
     if ('status' in params) :
         if params['status'] == "failed" and params['error_message']:
             return f'''
-                list stacks failed.
+                list punchh businesses failed.
 
                 Error: 
                 {params['error_message']}
@@ -94,13 +97,13 @@ def list_punchh_businesses_view(**params) -> str:
         
         if params['status'] == "success" and ('message' in params) and ('result' in params):
 
-            headers = "     id    name              platform_punchh_url"
+            headers = "     id    name              dashboard_url"
             rows=""
             for row in params['result']:
                 rows += f"  {row[0]:>5}    {row[1]:<12.12}    {row[2]:<30.30} \n" 
 
             return f'''
-List stacks. {params['message']}
+List punchh businesses. {params['message']}
 {headers}
 ==================================================
 {rows}
@@ -109,7 +112,7 @@ List stacks. {params['message']}
 
     else:
         return f'''
-            list_stacks_view() {params}
+            list_punchh_businesses_view() {params}
         '''
 
 
@@ -119,7 +122,7 @@ def help_list_punchh_businesses_view(**params) -> str:
         Description: List all Punchh businesses, or those with a name like the query. 
         Syntax: list punchh businesses query=<query>
 
-        Parameters: These are the mandatory and optional parameters for creating a stack:
+        Parameters: These are the mandatory and optional parameters for creating a Punchh business:
             OPTIONAL 
                 query - Results will be filtered for a name like the <query> string. 
                 
@@ -132,7 +135,7 @@ def help_show_punchh_business_view(**params) -> str:
         Description: Show details of a Punchh businesses with a particular name
         Syntax: show punchh business name=<punchh_business_name>
 
-        Parameters: These are the mandatory and optional parameters for creating a stack:
+        Parameters: These are the mandatory and optional parameters for creating a Punchh business:
             MANDATORY 
                 name - Results will be filtered for a name like the <punchh_business_name> string. 
                 
@@ -143,16 +146,16 @@ def help_show_punchh_business_view(**params) -> str:
 def help_update_punchh_business_set_view(**params) -> str:
     return '''
         Description: Update a local reference to a Punchh business. In Punchh, it could be on MS1, MS2, or a
-                     dedicated stack or a big customer. This call does not update anything on the Punchh
+                     dedicated Punchh business or a big customer. This call does not update anything on the Punchh
                      dashboard. 
         Syntax: update punchh business set <parameter_name>=<parameter_value> ...
                 (many <parameter_name=parameter_value> pairs are possible. They are listed below).
 
         Parameters: These are the mandatory and optional parameters for a Punchh business, but to create
-                    a stack, only the name is mandatory. The rest of the parameters can be configured 
+                    a Punchh business, only the name is mandatory. The rest of the parameters can be configured 
                     with a "update punchh business set" command:
             MANDATORY 
-                name - This is the name of a stack. e.g. <name> could be "MS2". 
+                name - This is the name of a Punchh business.
             OPTIONAL - At least one of these should be there in the parameter list. 
                 dashboard_url - This is the URL of the Punchh dashboard
                 mobile_punchh_url - This is the URL with which to access Punchh Mobile APIs.
