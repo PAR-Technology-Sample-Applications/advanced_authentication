@@ -17,13 +17,40 @@ END;
 -- THIS IS FOR THE stack TABLE
 
 
-CREATE TABLE IF NOT EXISTS stacks (
-    id                  INTEGER PRIMARY KEY AUTOINCREMENT,
-    name                TEXT    UNIQUE NOT NULL,
-    platform_punchh_url TEXT    NOT NULL,
+CREATE TABLE IF NOT EXISTS punchh_businesses (
+    id                          INTEGER PRIMARY KEY AUTOINCREMENT,
+    name                        TEXT    UNIQUE NOT NULL,
+    dashboard_url               TEXT    UNIQUE, 
+    mobile_punchh_url           TEXT, 
+    oo_punchh_url               TEXT, 
+    par_identity_service_url    TEXT,
+    punchh_oauth_client_id      TEXT, 
+    punchh_oauth_secret         TEXT,
     CHECK (
-        platform_punchh_url GLOB 'http://*' OR
-        platform_punchh_url GLOB 'https://*'
+        (dashboard_url IS NULL OR dashboard_url GLOB 'https://*')  AND
+        (mobile_punchh_url IS NULL OR mobile_punchh_url GLOB 'https://*')  AND
+        (oo_punchh_url IS NULL OR oo_punchh_url GLOB 'https://*')  AND
+        (par_identity_service_url IS NULL OR par_identity_service_url GLOB 'https://*') 
     )
 );
 
+
+CREATE TABLE IF NOT EXISTS users (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    punchh_business_id INTEGER NOT NULL,
+    name        TEXT NOT NULL,
+    device_id   TEXT, 
+    email       TEXT,
+    phone       TEXT, 
+    access_token    TEXT, 
+    refresh_token   TEXT, 
+    id_token        TEXT,
+    UNIQUE(name, punchh_business_id),
+    UNIQUE(phone, punchh_business_id),
+    UNIQUE(email, punchh_business_id),
+    UNIQUE(device_id),
+    FOREIGN KEY (punchh_business_id) REFERENCES punchh_businesses(id)
+);
+
+
+PRAGMA foreign_keys=ON;

@@ -2,11 +2,11 @@ import sqlite3
 import os
 
 class DatabaseDB:
-    def __init__(self, db_name):
-        self.conn = sqlite3.connect(db_name)
+    def __init__(self, db_file_name):
+        self.conn = sqlite3.connect(db_file_name)
         self.cursor = self.conn.cursor()
 
-    def initialize_db(self, from_seed_file):
+    def initialize_db(self, from_seed_file=None):
         try:
             migrations_dir = '/app/python/db/migrations'
             migration_files = sorted([os.path.join(migrations_dir, f) for f in os.listdir('/app/python/db/migrations')])

@@ -27,7 +27,8 @@ def help_create_user_handler():
 
 def list_users_handler(params):
     if (isinstance(params, list)) : 
-        db = user_model.UserDB('/app/python/db/data/oi_tool.db')
+        db_file_name = os.environ['DBFILE']
+        db = user_model.UserDB(db_file_name)
         if (len(params) == 1) and (params[0][0] == 'query') :
             result = db.list_users(query=params[0][1])
         else:

@@ -25,7 +25,8 @@ def help_save_db_handler():
 
 def initialize_db_handler(params):
     if (isinstance(params, list)) and (len(params) == 1) and (params[0][0]=='from_seed_file') : 
-        db = db_model.DatabaseDB('/app/python/db/data/oi_tool.db')
+        db_file_name = os.environ['DBFILE']
+        db = db_model.DatabaseDB(db_file_name)
 
         result = db.initialize_db(from_seed_file=params[0][1])
 

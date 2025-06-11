@@ -29,22 +29,21 @@ def schema_punchh_business_view(**params) -> str:
 
 
 def create_punchh_business_view(**params) -> str:
-    if ('status' in params) and ('name' in params) and ('platform_punchh_url' in params):
-        if params['status'] == "Failed" and params['error_message']:
+    print("create_punchh_business_view()")
+    if ('result' in params) :
+        if params['result']['status'] == "failed" :
             return f'''
-                create stack name={params['name']} platform_punchh_url={params['platform_punchh_url']}  failed.
+                create punchh business {params} failed.
 
                 Error: 
-                {params['error_message']}
+                {params}
 
             '''
         
-        if params['status'] == "Success" and ('message' in params):
+        if params['result']['status'] == "success" :
             return f'''
-                New stack successfully created with
-                with name={params['name']} and platform_punchh_url={params['platform_punchh_url']}
-
-                {params['message']}
+                New Punchh business successfully created 
+                {params}
 
             '''            
 
@@ -67,7 +66,8 @@ def help_create_punchh_business_view(**params) -> str:
                     a one only the name is mandatory. The rest of the parameters can be configured 
                     with a "update punchh business set" command:
             MANDATORY 
-                name - This is the name of a stack. e.g. <name> could be "MS2". 
+                name - This is the name of a Punchh business. e.g. <name> could be "MS2". 
+            OPTIONAL
                 dashboard_url - This is the URL of the Punchh dashboard
                 mobile_punchh_url - This is the URL with which to access Punchh Mobile APIs.
                 oo_punchh_url - This is the URL with which to access Punchh Online Ordering APIs. 
@@ -153,6 +153,7 @@ def help_update_punchh_business_set_view(**params) -> str:
                     with a "update punchh business set" command:
             MANDATORY 
                 name - This is the name of a stack. e.g. <name> could be "MS2". 
+            OPTIONAL - At least one of these should be there in the parameter list. 
                 dashboard_url - This is the URL of the Punchh dashboard
                 mobile_punchh_url - This is the URL with which to access Punchh Mobile APIs.
                 oo_punchh_url - This is the URL with which to access Punchh Online Ordering APIs. 

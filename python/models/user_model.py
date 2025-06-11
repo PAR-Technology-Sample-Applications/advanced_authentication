@@ -1,8 +1,8 @@
 import sqlite3
 
 class UserDB:
-    def __init__(self, db_name):
-        self.conn = sqlite3.connect(db_name)
+    def __init__(self, db_file_name):
+        self.conn = sqlite3.connect(db_file_name)
         self.cursor = self.conn.cursor()
 
     def create_user(self, name, platform_punchh_url):

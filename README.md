@@ -37,7 +37,7 @@ within the container. You can edit the file in an IDE while you run the changes 
 having to rebuild it. 
 
 ```
-docker run -it -v /Users/jgodse/code/repositories/devrel_advanced_auth_sample_app:/app --rm  punchh/devrel_advanced_auth_sample_app /bin/bash
+docker run -it -v /Users/jgodse/code/repositories/devrel_advanced_auth_sample_app:/app --rm  -e DBFILE=/app/python/db/data/aa_tool.db punchh/devrel_advanced_auth_sample_app /bin/bash
 
 # python app/python/cli.py
 
