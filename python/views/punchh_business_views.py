@@ -29,7 +29,6 @@ def schema_punchh_business_view(**params) -> str:
 
 
 def create_punchh_business_view(**params) -> str:
-    print("create_punchh_business_view()")
     if ('result' in params) :
         if params['result']['status'] == "failed" :
             return f'''
@@ -83,8 +82,6 @@ def help_create_punchh_business_view(**params) -> str:
 
 def list_punchh_businesses_view(**params) -> str:
 
-    print(f"list_punchh_businesses_view(): {params}")
-
     if ('status' in params) :
         if params['status'] == "failed" and params['error_message']:
             return f'''
@@ -133,22 +130,20 @@ def help_list_punchh_businesses_view(**params) -> str:
 def help_show_punchh_business_view(**params) -> str:
     return '''
         Description: Show details of a Punchh businesses with a particular name
-        Syntax: show punchh business id=<punchh_business_id>
+        Syntax: show punchh business name=<punchh_business_name>
 
         Parameters: These are the mandatory and optional parameters for creating a Punchh business:
             MANDATORY 
-                punchh_business_id - Results will be filtered for a name like the <punchh_business_name> string. 
+                name - Results will be filtered for a name like the <punchh_business_name> string. 
                 
         Output:  TODO 
             
     '''
 
 def show_punchh_business_view(**params) -> str:
-    print(f"show_punchh_business_view(): {params}")
     result = params['result']
 
     if result['status'] == 'success':
-        print(result)
         result_data = result['result']
         
         return f'''
@@ -174,13 +169,11 @@ def show_punchh_business_view(**params) -> str:
 
 def show_punchh_business_error_view(**params) -> str: 
 
-    print(f"show_punchh_business_error_view(): {params}")
-
     if params and ('error' in params):
         return f'''
-            create_punchh_business_error: {params['error']}
+            show punchh business - error: {params['error']}
 
-            {help_create_punchh_business_view()}
+            {help_show_punchh_business_view()}
         '''
     else:
         return '''
@@ -214,7 +207,6 @@ def help_update_punchh_business_view(**params) -> str:
     '''
 
 def update_punchh_business_view(**params) -> str:
-    print("update_punchh_business_view()")
     if ('result' in params) :
         if params['result']['status'] == "failed" :
             return f'''

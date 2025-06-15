@@ -35,10 +35,10 @@ class PunchhBusinessDB:
             return {"status": "failed", "error_message": str(e)}
 
 
-    def show_punchh_business(self, punchh_business_id):
+    def show_punchh_business(self, name):
         try:
-            self.cursor.execute('SELECT id, name, dashboard_url, mobile_punchh_url, oo_punchh_url, par_identity_service_url, punchh_oauth_client_id, punchh_oauth_secret FROM punchh_businesses WHERE id = ?', 
-                        (punchh_business_id,))
+            self.cursor.execute('SELECT id, name, dashboard_url, mobile_punchh_url, oo_punchh_url, par_identity_service_url, punchh_oauth_client_id, punchh_oauth_secret FROM punchh_businesses WHERE name = ?', 
+                        (name,))
             result = self.cursor.fetchone()
             if result:
                 return {"status": "success", "result": result}
