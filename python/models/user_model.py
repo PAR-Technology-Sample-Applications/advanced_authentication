@@ -5,12 +5,20 @@ class UserDB:
         self.conn = sqlite3.connect(db_file_name)
         self.cursor = self.conn.cursor()
 
-    def create_user(self, name, platform_punchh_url):
+    def create_user(self, name, punchh_business_name, email, phone):
         try:
+            self.cursor.execute('''SELECT id FROM punchh_businesses WHERE name=?
+                                ''', (punchh_business_name,))
+            result = self.cursor.fetchone()
+            if result and len(result) ==1:
+                punchh_business_id = result[0]
+            else:
+                return {"status": "failed", "error_message": f"There is no business named: {punchh_business_name}"}
+
             self.cursor.execute('''
-                INSERT INTO users (name, platform_punchh_url)
-                VALUES (?, ?)
-            ''', (name, platform_punchh_url))
+                INSERT INTO users (name, punchh_business_id, email, phone)
+                VALUES (?, ?, ?, ?)
+            ''', (name, punchh_business_id, email, phone))
             self.conn.commit()
             return {"status": "success", "message": "user created successfully"}
         except sqlite3.IntegrityError as e:
@@ -19,11 +27,21 @@ class UserDB:
     def list_users(self, query=None):
         try:
             if query is None:
-                self.cursor.execute('SELECT id, name, platform_punchh_url FROM users')
+                self.cursor.execute("""SELECT users.id, users.name, pb.name, users.email, users.phone
+                                        FROM users 
+                                            INNER JOIN punchh_businesses AS pb
+                                            ON users.punchh_business_id=pb.id
+                                        
+                                    """)
                 result = self.cursor.fetchall()
                 return {"status": "success", "result": result, "message": f"There are {len(result)} rows"}
             else:
-                dbquery="SELECT id, name, platform_punchh_url FROM users WHERE name like ?"
+                dbquery = """SELECT users.id, users.name, pb.name, users.email, users.phone
+                                FROM users 
+                                    INNER JOIN punchh_businesses AS pb
+                                        ON users.punchh_business_id=pb.id
+                                WHERE name like ?
+                                    """
                 query_parameter = f"%{query}%"
                 self.cursor.execute(dbquery, (query_parameter,))
                 result = self.cursor.fetchall()

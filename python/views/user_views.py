@@ -1,5 +1,32 @@
 
 
+def create_user_view(**params) -> str:
+    if ('result' in params) :
+        if params['result']['status'] == "failed" :
+            return f'''
+                create user {params} failed.
+
+                Error: 
+                {params}
+
+            '''
+        
+        if params['result']['status'] == "success" :
+            user_data = dict(params['params'])
+            return f'''
+                New user successfully created 
+                 name: {user_data['name']}, business: {user_data['punchh_business_name']} 
+                    email: {user_data['email']}, phone: {user_data['phone']}
+
+            '''            
+
+    else:
+        return f'''
+            create_user_view() - params: {params}
+        '''
+
+# create user name="Amol Kulkarni" punchh_business_name="Foo10" email=ak@ak.in phone=15145551245
+
 def help_create_user_view() -> str:
     return  '''
         Description: This command creates a user in a Punchh business. 
@@ -24,13 +51,13 @@ def help_create_user_view() -> str:
 def create_user_error_view(**params) -> str: 
     if params and ('error' in params):
         return f'''
-            create_punchh_business_error: {params['error']}
+            create user error: {params['error']}
 
             {help_create_user_view()}
         '''
     else:
         return '''
-            create_user_error() - Must pass an argument like 'error=<some string>'
+            create user error() - Must pass an argument like 'error=<some string>'
         '''
 
 
@@ -51,7 +78,7 @@ def list_users_view(**params) -> str:
     if ('status' in params) :
         if params['status'] == "failed" and params['error_message']:
             return f'''
-                list stacks failed.
+                list users failed.
 
                 Error: 
                 {params['error_message']}
@@ -59,16 +86,16 @@ def list_users_view(**params) -> str:
             '''
         
         if params['status'] == "success" and ('message' in params) and ('result' in params):
-
-            headers = "     id    name              platform_punchh_url"
+#"users.id, users.name, pb.name, users.email, users.phone"
+            headers = "     id    name         business       email                phone"
             rows=""
             for row in params['result']:
-                rows += f"  {row[0]:>5}    {row[1]:<12.12}    {row[2]:<30.30} \n" 
+                rows += f"  {row[0]:>5}    {row[1]:<12.12}  {row[2]:<12.12}  {row[3]:<18.18}  {row[4]:<16.16} \n" 
 
             return f'''
 List stacks. {params['message']}
 {headers}
-==================================================
+===========================================================================
 {rows}
 
             '''            
