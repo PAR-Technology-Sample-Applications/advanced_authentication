@@ -41,6 +41,7 @@ CREATE TABLE IF NOT EXISTS users (
     name        TEXT NOT NULL,
     device_id   TEXT, 
     email       TEXT,
+    password    TEXT, 
     phone       TEXT, 
     access_token    TEXT, 
     refresh_token   TEXT, 

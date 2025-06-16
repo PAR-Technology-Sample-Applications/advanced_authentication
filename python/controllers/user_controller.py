@@ -50,9 +50,9 @@ def list_users_handler(params):
                                                message=result['message']) 
                 )
         else:
-            print(user_views.create_user_error_view(error=result['error_message']))
+            print(user_views.list_users_error_view(error=result['error_message']))
     else:
-        print(user_views.create_user_error_view(error="Incorrect CLI parameters"))
+        print(user_views.list_users_error_view(error="Incorrect CLI parameters"))
 
 def help_list_users_handler():
     print(user_views.help_list_users_view())

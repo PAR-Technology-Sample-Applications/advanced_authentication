@@ -40,10 +40,10 @@ class UserDB:
                                 FROM users 
                                     INNER JOIN punchh_businesses AS pb
                                         ON users.punchh_business_id=pb.id
-                                WHERE name like ?
+                                WHERE users.name LIKE ? OR users.email LIKE ? OR users.phone LIKE ?
                                     """
-                query_parameter = f"%{query}%"
-                self.cursor.execute(dbquery, (query_parameter,))
+                query_parameter = f"%{query}%" #f"%{query,}%"
+                self.cursor.execute(dbquery, (query_parameter, query_parameter, query_parameter))
                 result = self.cursor.fetchall()
                 return {"status": "success", "result": result, "message": f"There are {len(result)} rows"}
         except Exception as e:

@@ -61,18 +61,7 @@ def create_user_error_view(**params) -> str:
         '''
 
 
-def help_show_punchh_business_view(**params) -> str:
-    return '''
-        Description: Show details of a Punchh businesses with a particular name
-        Syntax: show punchh business name=<punchh_business_name>
 
-        Parameters: These are the mandatory and optional parameters for creating a user:
-            MANDATORY 
-                name - Results will be filtered for a name like the <punchh_business_name> string. 
-                
-        Output:  TODO 
-            
-    '''
 
 def list_users_view(**params) -> str:
     if ('status' in params) :
@@ -115,6 +104,32 @@ def help_list_users_view(**params) -> str:
         Parameters: These are the optional parameters for listing users:
             OPTIONAL 
                 query - Results will be filtered for a name like the <query> string. 
+                
+        Output:  TODO 
+            
+    '''
+
+def list_users_error_view(**params) -> str: 
+    if params and ('error' in params):
+        return f'''
+            list user error: {params['error']}
+
+            {help_list_users_view()}
+        '''
+    else:
+        return '''
+            list users error()'
+        '''
+
+
+def help_show_user_view(**params) -> str:
+    return '''
+        Description: Show details of a Punchh user with a particular name
+        Syntax: show punchh business query=<query_string>
+
+        Parameters: These are the mandatory and optional parameters for creating a user:
+            MANDATORY 
+                query - Results will be filtered for a name, email, or phone like <query_string>. 
                 
         Output:  TODO 
             
