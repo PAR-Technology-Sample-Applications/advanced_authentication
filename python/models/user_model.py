@@ -42,7 +42,7 @@ class UserDB:
                                         ON users.punchh_business_id=pb.id
                                 WHERE users.name LIKE ? OR users.email LIKE ? OR users.phone LIKE ?
                                     """
-                query_parameter = f"%{query}%" #f"%{query,}%"
+                query_parameter = f"%{query}%"
                 self.cursor.execute(dbquery, (query_parameter, query_parameter, query_parameter))
                 result = self.cursor.fetchall()
                 return {"status": "success", "result": result, "message": f"There are {len(result)} rows"}
@@ -50,9 +50,28 @@ class UserDB:
             return {"status": "failed", "error_message": str(e)}
 
 
-    def read_user(self, user_id):
+    """
+        id          INTEGER PRIMARY KEY AUTOINCREMENT,
+        punchh_business_id INTEGER NOT NULL,
+        name        TEXT NOT NULL,
+        device_id   TEXT, 
+        email       TEXT,
+        password    TEXT, 
+        phone       TEXT, 
+        access_token    TEXT, 
+        refresh_token   TEXT, 
+        id_token        TEXT,
+    """
+
+
+    def show_user(self, name):
         try:
-            self.cursor.execute('SELECT * FROM users WHERE id = ?', (user_id,))
+            self.cursor.execute("""SELECT users.id, users.name, pb.name, users.device_id, users.email, users.password, users.phone, users.access_token, users.refresh_token, users.id_token 
+                                  FROM users INNER JOIN punchh_businesses AS pb ON users.punchh_business_id=pb.id
+                                 WHERE users.name = ? 
+                                
+
+                                """, (name,))
             result = self.cursor.fetchone()
             if result:
                 return {"status": "success", "result": result}
@@ -71,6 +90,12 @@ class UserDB:
             return {"status": "success", "result": "user updated successfully"}
         except sqlite3.Error as e:
             return {"status": "failed", "error_message": str(e)}
+
+
+
+
+
+
 
     def delete_user(self, user_id):
         try:

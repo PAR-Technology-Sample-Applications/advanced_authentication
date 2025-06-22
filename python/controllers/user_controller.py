@@ -56,3 +56,23 @@ def list_users_handler(params):
 
 def help_list_users_handler():
     print(user_views.help_list_users_view())
+
+def show_user_handler(params):
+    db_file_name = os.environ['DBFILE']
+    user_db = user_model.UserDB(db_file_name)
+    if (isinstance(params, list)) : 
+        if (len(params) == 1) and (params[0][0] == 'name') :
+            result = user_db.show_user(name=params[0][1])
+        else:
+            print(user_views.show_user_error_view(error="Incorrect CLI parameters"))
+            return
+        
+        if result['status'] == 'success':
+            print(user_views.show_user_view(result=result) )
+        else:
+            print(user_views.show_user_error_view(error=result['error_message']))
+    else:
+        print(user_views.show_user_error_view(error="Incorrect CLI parameters"))
+
+def help_show_user_handler():
+    print(user_views.help_show_user_view())

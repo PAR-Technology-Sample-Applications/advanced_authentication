@@ -82,7 +82,7 @@ def list_users_view(**params) -> str:
                 rows += f"  {row[0]:>5}    {row[1]:<12.12}  {row[2]:<12.12}  {row[3]:<18.18}  {row[4]:<16.16} \n" 
 
             return f'''
-List stacks. {params['message']}
+List users. {params['message']}
 {headers}
 ===========================================================================
 {rows}
@@ -91,7 +91,7 @@ List stacks. {params['message']}
 
     else:
         return f'''
-            list_stacks_view() {params}
+            list_users_view() {params}
         '''
 
 
@@ -125,12 +125,59 @@ def list_users_error_view(**params) -> str:
 def help_show_user_view(**params) -> str:
     return '''
         Description: Show details of a Punchh user with a particular name
-        Syntax: show punchh business query=<query_string>
+        Syntax: show punchh business name=<name>
 
         Parameters: These are the mandatory and optional parameters for creating a user:
             MANDATORY 
-                query - Results will be filtered for a name, email, or phone like <query_string>. 
+                name - The name of the user. 
                 
         Output:  TODO 
             
     '''
+
+def show_user_view(**params) -> str:
+    result = params['result']
+
+    if result['status'] == 'success':
+        result_data = result['result']
+        
+        return f'''
+    User :
+        id: {result_data[0]} 
+        name: {result_data[1]}
+        Punchh business: {result_data[2]}
+        device id: {result_data[3]}
+        email: {result_data[4]}
+        password: {result_data[5]}
+        phone: {result_data[6]}
+        access token: {result_data[7]}
+        refresh token: {result_data[8]}
+        id token: {result_data[9]}
+
+
+
+'''
+
+    else:
+        print(result)
+
+
+#"""SELECT users.id, users.name, pb.name, users.device_id, users.email, users.password, users.phone, users.access_token, users.refresh_token 
+#                                  FROM users INNER JOIN punchh_businesses AS pb ON users.punchh_business_id=pb.id
+#                                 WHERE users.name = ? 
+#"""
+
+
+def show_user_error_view(**params) -> str: 
+
+    if params and ('error' in params):
+        return f'''
+            show user - error: {params['error']}
+
+            {help_show_user_view()}
+        '''
+    else:
+        return '''
+            show_user_error_view() '
+        '''
+    
