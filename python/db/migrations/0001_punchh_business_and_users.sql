@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS users (
     device_id   TEXT, 
     email       TEXT,
     password    TEXT, 
+    phone_ext   TEXT, 
     phone       TEXT, 
     access_token    TEXT, 
     refresh_token   TEXT, 
@@ -50,6 +51,7 @@ CREATE TABLE IF NOT EXISTS users (
     UNIQUE(phone, punchh_business_id),
     UNIQUE(email, punchh_business_id),
     UNIQUE(device_id),
+    CHECK (phone_ext LIKE '+%'),
     FOREIGN KEY (punchh_business_id) REFERENCES punchh_businesses(id)
 );
 
