@@ -41,6 +41,10 @@ def help_create_user_view() -> str:
                                        user is created. 
                 email - This is the working email address of a user, and it must be unique 
                         within a Punchh business. At least one of email or phone are mandatory.
+                password - This is the password for the email address of a user. A password must
+                           exist if the email exists.     
+                phone_ext - This is the phone extension for the user for international dialing. 
+                            (It is +1 for North America and +91 for India)
                 phone - This is the working phone number of a user. It must be unique within 
                         a Punchh business. At least one of phone or email are mandatory. 
                 
@@ -125,7 +129,7 @@ def list_users_error_view(**params) -> str:
 def help_show_user_view(**params) -> str:
     return '''
         Description: Show details of a Punchh user with a particular name
-        Syntax: show punchh business name=<name>
+        Syntax: show user name=<name>
 
         Parameters: These are the mandatory and optional parameters for creating a user:
             MANDATORY 
@@ -143,16 +147,19 @@ def show_user_view(**params) -> str:
         
         return f'''
     User :
-        id: {result_data[0]} 
-        name: {result_data[1]}
+        id:              {result_data[0]} 
+        name:            {result_data[1]}
         Punchh business: {result_data[2]}
-        device id: {result_data[3]}
-        email: {result_data[4]}
-        password: {result_data[5]}
-        phone: {result_data[6]}
-        access token: {result_data[7]}
-        refresh token: {result_data[8]}
-        id token: {result_data[9]}
+        device id:       {result_data[3]}
+        email:           {result_data[4]}
+        password:        {result_data[5]}
+        phone_ext:       {result_data[6]}
+        phone:           {result_data[7]}
+        access token:    {result_data[8]}
+        refresh token:   {result_data[9]}
+        id token:        {result_data[10]}
+        code challenge:  {result_data[11]}
+        code verifier:   {result_data[12]}
 
 
 
@@ -167,7 +174,6 @@ def show_user_view(**params) -> str:
 #                                 WHERE users.name = ? 
 #"""
 
-
 def show_user_error_view(**params) -> str: 
 
     if params and ('error' in params):
@@ -180,4 +186,60 @@ def show_user_error_view(**params) -> str:
         return '''
             show_user_error_view() '
         '''
+
+
+def update_user_view(**params) -> str:
+    result = params['result']
+    #print(f"1. update_user_view: params: {params} ")
+
+    if result['status'] == 'success':
+        result_data = result['result']
+        #print(f"2. update_user_view: result_data: {result_data} ")
+        
+        return f''' 
+        {result_data}
+
+
+'''
+
+    else:
+        print(result)
+
+
+
+
+def update_user_error_view(**params) -> str: 
+
+    if params and ('error' in params):
+        return f'''
+            show user - error: {params['error']}
+
+            {help_update_user_view()}
+        '''
+    else:
+        return '''
+            update_user_error_view() '
+        '''
     
+def help_update_user_view(**params) -> str:
+    return '''
+        Description: Update details of a Punchh user with a particular name
+        Syntax: update user where_name=<name> <optional_parameter_name>=<optional_parameter_value>
+
+        Parameters: These are the mandatory and optional parameters for updating a user:
+            MANDATORY 
+                where_name - The name of the user. The user must exist in the system.
+                where_punchh_business_name - The name of the Punchh business that hosts the user. The 
+                                             Punchh business must exist in the system. 
+
+            OPTIONAL
+                email - This is the email of the user
+                password - This is the (email) password of the user
+                phone_ext - This is the phone extension for the user for international dialing. 
+                            (It is +1 for North America and +91 for India)
+                phone = This is the phone number of the user
+
+                
+        Output:  TODO 
+            
+    '''

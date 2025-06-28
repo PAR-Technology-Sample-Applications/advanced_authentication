@@ -92,7 +92,9 @@ register_command("create user",
 register_command("list users" , user_controller.list_users_handler, 
                                 user_controller.help_list_users_handler)     
 register_command("show user" , user_controller.show_user_handler, 
-                               user_controller.help_show_user_handler)           
+                               user_controller.help_show_user_handler)
+register_command("update user" , user_controller.update_user_handler, 
+                               user_controller.help_update_user_handler)         
 register_command("save db", db_controller.save_db_handler, db_controller.help_save_db_handler)
 register_command("initialize db", db_controller.initialize_db_handler, db_controller.help_initialize_db_handler)
 

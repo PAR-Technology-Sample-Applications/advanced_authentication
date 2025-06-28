@@ -50,27 +50,16 @@ class UserDB:
             return {"status": "failed", "error_message": str(e)}
 
 
-    """
-        id          INTEGER PRIMARY KEY AUTOINCREMENT,
-        punchh_business_id INTEGER NOT NULL,
-        name        TEXT NOT NULL,
-        device_id   TEXT, 
-        email       TEXT,
-        password    TEXT, 
-        phone       TEXT, 
-        access_token    TEXT, 
-        refresh_token   TEXT, 
-        id_token        TEXT,
-    """
+
 
 
     def show_user(self, name):
         try:
-            self.cursor.execute("""SELECT users.id, users.name, pb.name, users.device_id, users.email, users.password, users.phone, users.access_token, users.refresh_token, users.id_token 
-                                  FROM users INNER JOIN punchh_businesses AS pb ON users.punchh_business_id=pb.id
-                                 WHERE users.name = ? 
-                                
-
+            self.cursor.execute("""
+                                SELECT users.id, users.name, pb.name, users.device_id, users.email, users.password, users.phone_ext, users.phone, 
+                                       users.access_token, users.refresh_token, users.id_token, users.code_challenge, users.code_verifier 
+                                    FROM users INNER JOIN punchh_businesses AS pb ON users.punchh_business_id=pb.id
+                                WHERE users.name = ? 
                                 """, (name,))
             result = self.cursor.fetchone()
             if result:
@@ -80,16 +69,54 @@ class UserDB:
         except sqlite3.Error as e:
             return {"status": "failed", "error_message": str(e)}
 
-    def update_user(self, user_id, name=None, platform_punchh_url=None):
+
+    def update_user(self, where_name=None, where_punchh_business_name=None, email=None, password=None,
+                               phone_ext=None, phone=None, access_token=None, refresh_token=None, id_token=None,
+                               code_challenge=None, code_verifier=None):
+        
+
         try:
-            if name:
-                self.cursor.execute('UPDATE users SET name = ? WHERE id = ?', (name, user_id))
-            if platform_punchh_url:
-                self.cursor.execute('UPDATE users SET platform_punchh_url = ? WHERE id = ?', (platform_punchh_url, user_id))
-            self.conn.commit()
-            return {"status": "success", "result": "user updated successfully"}
+            self.cursor.execute('''SELECT id FROM punchh_businesses WHERE name=?
+                                ''', (where_punchh_business_name,))
+            result = self.cursor.fetchone()
+            if result and len(result) ==1:
+                punchh_business_id = result[0]
+            else:
+                return {"status": "failed", "error_message": f"There is no business named: {where_punchh_business_name}"}
+
+            if email:
+                update_result = self.cursor.execute('UPDATE users SET email = ? WHERE name = ? AND punchh_business_id = ?', 
+                                    (email, where_name, punchh_business_id))
+            if password:
+                update_result = self.cursor.execute('UPDATE users SET password = ? WHERE name = ? AND punchh_business_id = ?', 
+                                    (password, where_name, punchh_business_id))
+            if phone_ext:
+                update_result = self.cursor.execute('UPDATE users SET phone_ext = ? WHERE name = ? AND punchh_business_id = ?', 
+                                    (phone_ext, where_name, punchh_business_id))
+            if phone:
+                update_result = self.cursor.execute('UPDATE users SET phone = ? WHERE name = ? AND punchh_business_id = ?', 
+                                    (phone, where_name, punchh_business_id))
+            if access_token:
+                update_result = self.cursor.execute('UPDATE users SET access_token = ? WHERE name = ? AND punchh_business_id = ?', 
+                                    (access_token, where_name, punchh_business_id))
+            if refresh_token:
+                update_result = self.cursor.execute('UPDATE users SET refresh_token = ? WHERE name = ? AND punchh_business_id = ?', 
+                                    (refresh_token, where_name, punchh_business_id))
+            if id_token:
+                update_result = self.cursor.execute('UPDATE users SET id_token = ? WHERE name = ? AND punchh_business_id = ?', 
+                                    (id_token, where_name, punchh_business_id))
+            if code_challenge:
+                update_result = self.cursor.execute('UPDATE users SET code_challenge = ? WHERE name = ? AND punchh_business_id = ?', 
+                                    (code_challenge, where_name, punchh_business_id))
+            if code_verifier:
+                update_result = self.cursor.execute('UPDATE users SET code_verifier = ? WHERE name = ? AND punchh_business_id = ?', 
+                                    (code_verifier, where_name, punchh_business_id))   
+
+            self.conn.commit() # TODO This might not work. Might have to do a conn.commit() after each curosor.execute()
+            return {"status": "success", "result": f"User {where_name}, on business: {where_punchh_business_name} updated successfully"}
         except sqlite3.Error as e:
             return {"status": "failed", "error_message": str(e)}
+
 
 
 
