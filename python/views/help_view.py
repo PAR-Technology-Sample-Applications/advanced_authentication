@@ -14,9 +14,11 @@ def help_view() -> str:
             login online ordering user
             get user info
             update user 
-            expire access token 
-            refresh access token
-            logout user
+            help get email otp to login
+
+            - expire access token 
+            - refresh access token
+            - logout user
             save db
             initialize db
 

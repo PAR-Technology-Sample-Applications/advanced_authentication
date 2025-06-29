@@ -243,3 +243,55 @@ def help_update_user_view(**params) -> str:
         Output:  TODO 
             
     '''
+
+
+def get_email_otp_to_login_error_view(**params) -> str: 
+    if params and ('error' in params):
+        return f'''
+            get email otp to login - error: {params['error']}
+
+            {help_get_email_otp_to_login_view()}
+        '''
+    else:
+        return '''
+            get_email_otp_to_login_error_view() '
+        '''
+
+def get_email_otp_to_login_view(**params) -> str:
+    result = params['result']
+
+    if result['status'] == 'success':
+        result_data = result['result']
+
+        return f''' 
+        {result_data}
+
+        '''
+    else:
+        return f'''
+           get_email_otp_to_login_view(): {params}
+        '''
+
+
+
+
+def help_get_email_otp_to_login_view() -> str :
+    return '''
+        Description: Start login process for a user by sending a one time password (OTP)
+                     to their email address. 
+        Syntax: get email otp to login where_name=<name> where_punchh_business_name=<business_name>
+
+        Parameters: These are the mandatory and optional parameters for updating a user:
+            MANDATORY 
+                where_name - The name of the user. The user must exist in the system.
+                where_punchh_business_name - The name of the Punchh business that hosts the user. The 
+                                             Punchh business must exist in the system. 
+
+
+                
+        Output:  None. Go check the email for this user, and a message with the OTP should appear soon. 
+            
+
+
+
+    '''

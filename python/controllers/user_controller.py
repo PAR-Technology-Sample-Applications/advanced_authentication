@@ -1,4 +1,5 @@
 import os
+import random
 from views  import user_views
 from models import user_model
 
@@ -108,3 +109,28 @@ def update_user_handler(params):
 
 def help_update_user_handler():
     print(user_views.help_update_user_view())
+
+
+def get_email_otp_to_login_handler(params):
+    db_file_name = os.environ['DBFILE']
+    user_db = user_model.UserDB(db_file_name)
+    if (isinstance(params, list))   and (len(params) == 2) : 
+        params_dict = dict(params)
+        where_name                 = params_dict['where_name'] if "where_name" in params_dict.keys() else None
+        where_punchh_business_name = params_dict['where_punchh_business_name'] if "where_punchh_business_name" in params_dict.keys() else None
+
+        random_number = random.randint(100000, 999999)
+        code_challenge = f"xxx_code_challenge___{random_number}"
+        code_verifier  = f"xxx_code_verifier___{random_number}"
+
+        result = user_db.update_user(where_name=where_name, where_punchh_business_name=where_punchh_business_name, 
+                                     code_challenge=code_challenge, code_verifier=code_verifier)
+        if result['status'] == 'success':
+            print(user_views.get_email_otp_to_login_view(result=result, params=params))
+        else:
+            print(user_views.get_email_otp_to_login_error_view(error=result['error_message']))
+    else: 
+        print(user_views.get_email_otp_to_login_error_view(error="Incorrect CLI parameters"))
+
+def help_get_email_otp_to_login_handler():
+    print(user_views.help_get_email_otp_to_login_view())
