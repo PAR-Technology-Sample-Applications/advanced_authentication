@@ -2,6 +2,9 @@ import os
 import random
 from views  import user_views
 from models import user_model
+from lib import pkce_utils
+from api import advanced_authentication
+from api import online_ordering
 
 
 def create_user_handler(params):
@@ -63,9 +66,9 @@ def help_list_users_handler():
 def show_user_handler(params):
     db_file_name = os.environ['DBFILE']
     user_db = user_model.UserDB(db_file_name)
-    if (isinstance(params, list)) : 
-        if (len(params) == 1) and (params[0][0] == 'name') :
-            result = user_db.show_user(name=params[0][1])
+    if (isinstance(params, list))   and (len(params) == 2) : 
+        if (params[0][0] == 'where_name') and (params[1][0]=='where_punchh_business_name') :
+            result = user_db.show_user(where_name=params[0][1], where_punchh_business_name=params[1][1])
         else:
             print(user_views.show_user_error_view(error="Incorrect CLI parameters"))
             return
@@ -86,8 +89,6 @@ def update_user_handler(params):
     user_db = user_model.UserDB(db_file_name)
     if (isinstance(params, list))   and (len(params) >= 2) : 
         params_dict = dict(params)
-
-        #print(f"update_user_handler(): {params_dict}")
 
         where_name                 = params_dict['where_name'] if "where_name" in params_dict.keys() else None
         where_punchh_business_name = params_dict['where_punchh_business_name'] if "where_punchh_business_name" in params_dict.keys() else None
@@ -119,14 +120,28 @@ def get_email_otp_to_login_handler(params):
         where_name                 = params_dict['where_name'] if "where_name" in params_dict.keys() else None
         where_punchh_business_name = params_dict['where_punchh_business_name'] if "where_punchh_business_name" in params_dict.keys() else None
 
-        random_number = random.randint(100000, 999999)
-        code_challenge = f"xxx_code_challenge___{random_number}"
-        code_verifier  = f"xxx_code_verifier___{random_number}"
+        # Generate the code verifier and code challenge for the PKCE flow
+        code_verifier = pkce_utils.generate_code_verifier(32)
+        code_challenge = pkce_utils.generate_code_challenge(code_verifier)
 
         result = user_db.update_user(where_name=where_name, where_punchh_business_name=where_punchh_business_name, 
                                      code_challenge=code_challenge, code_verifier=code_verifier)
         if result['status'] == 'success':
-            print(user_views.get_email_otp_to_login_view(result=result, params=params))
+            aa_data_result = user_db.get_advanced_authentication_data(where_name=where_name, where_punchh_business_name=where_punchh_business_name)
+
+            print(f"get_email_otp_to_login_handler(): aa_data_result: {aa_data_result['result']['email']}")
+            aa_data = aa_data_result['result']
+
+            api_result = advanced_authentication.get_email_otp(identity_service_url=aa_data['par_identity_service_url'], 
+                                                               device_id=aa_data['device_id'], 
+                                                               punchh_oauth_client_id=aa_data['punchh_oauth_client_id'],
+                                                               email=aa_data['email'],
+                                                               code_challenge=code_challenge
+                                                               )
+
+            print(user_views.get_email_otp_to_login_view(result=api_result, params=params))
+
+            # get email otp to login handler where_name=Jay where_punchh_business_name=MS1
         else:
             print(user_views.get_email_otp_to_login_error_view(error=result['error_message']))
     else: 
@@ -134,3 +149,96 @@ def get_email_otp_to_login_handler(params):
 
 def help_get_email_otp_to_login_handler():
     print(user_views.help_get_email_otp_to_login_view())
+
+
+
+
+
+def verify_email_otp_to_login_handler(params):
+    db_file_name = os.environ['DBFILE']
+    user_db = user_model.UserDB(db_file_name)
+    if (isinstance(params, list))   and (len(params) == 3) : 
+        params_dict = dict(params)
+        where_name                 = params_dict['where_name'] if "where_name" in params_dict.keys() else None
+        where_punchh_business_name = params_dict['where_punchh_business_name'] if "where_punchh_business_name" in params_dict.keys() else None
+        otp_token                  = params_dict['otp_token']
+
+
+        aa_data_result = user_db.get_advanced_authentication_data(where_name=where_name, where_punchh_business_name=where_punchh_business_name)
+
+        if aa_data_result['status'] == 'success':
+            #print(f"verify_email_otp_to_login_handler(): aa_data_result: {aa_data_result['result']['email']}")
+            aa_data = aa_data_result['result']
+
+            api_result = advanced_authentication.verify_email_otp( identity_service_url=aa_data['par_identity_service_url'], 
+                                                               device_id=aa_data['device_id'], 
+                                                               punchh_oauth_client_id=aa_data['punchh_oauth_client_id'],
+                                                               email=aa_data['email'],
+                                                               code_verifier=aa_data['code_verifier'], 
+                                                               otp_token=otp_token
+                                                             )
+
+            if (api_result["http_status"] == 200):
+                access_token  = api_result['response_body']['data']['access_token']
+                id_token      = api_result['response_body']['data']['id_token']
+                refresh_token = api_result['response_body']['data']['refresh_token']
+
+                user_db.update_user(where_name=where_name, where_punchh_business_name=where_punchh_business_name,
+                                    access_token=access_token, refresh_token=refresh_token, id_token=id_token
+                                   )
+
+
+                print(user_views.verify_email_otp_to_login_view(result=api_result, params=params))
+            else:
+                print(user_views.verify_email_otp_to_login_view(result=api_result, params=params))
+
+            # get email otp to login handler where_name=Jay where_punchh_business_name=MS1
+        else:
+            print(user_views.verify_email_otp_to_login_error_view(error=aa_data_result['error_message']))
+    else: 
+        print(user_views.verify_email_otp_to_login_error_view(error="Incorrect CLI parameters"))
+
+
+def help_verify_email_otp_to_login_handler():
+    print(user_views.help_verify_email_otp_to_login_view())
+
+
+
+def fetch_oo_user_balance_handler(params): 
+    db_file_name = os.environ['DBFILE']
+    user_db = user_model.UserDB(db_file_name)
+
+
+    if (isinstance(params, list))   and (len(params) == 2) : 
+        params_dict = dict(params)
+        where_name                 = params_dict['where_name'] if "where_name" in params_dict.keys() else None
+        where_punchh_business_name = params_dict['where_punchh_business_name'] if "where_punchh_business_name" in params_dict.keys() else None
+
+        user_data_result = user_db.show_user(where_name=where_name, where_punchh_business_name=where_punchh_business_name)
+
+        if user_data_result['status'] == 'success':
+
+            access_token = user_data_result['result']['access_token']
+            id_token =  user_data_result['result']['id_token']
+            oo_punchh_url =  user_data_result['result']['oo_punchh_url']
+            punchh_oauth_client_id =  user_data_result['result']['punchh_oauth_client_id']
+            punchh_oauth_secret =  user_data_result['result']['punchh_oauth_secret']
+
+            api_result = online_ordering.fetch_oo_user_balance(base_url=oo_punchh_url, punchh_oauth_client_id=punchh_oauth_client_id,
+                                                               punchh_oauth_secret=punchh_oauth_secret,
+                                                               oo_user_id_token=id_token, oo_user_access_token=access_token)
+
+            print(user_views.fetch_oo_user_balance_view(result=api_result))
+            return
+
+
+        else:
+            print(f"fetch_oo_user_balance: {user_data_result['status']}")
+
+
+
+def help_fetch_oo_user_balance_handler(): 
+    print(user_views.help_fetch_oo_user_balance_view())
+
+
+

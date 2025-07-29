@@ -96,7 +96,14 @@ register_command("show user" , user_controller.show_user_handler,
 register_command("update user" , user_controller.update_user_handler, 
                                  user_controller.help_update_user_handler)
 register_command("get email otp to login" , user_controller.get_email_otp_to_login_handler, 
-                                            user_controller.help_get_email_otp_to_login_handler)    
+                                            user_controller.help_get_email_otp_to_login_handler)
+register_command("verify email otp to login" , user_controller.verify_email_otp_to_login_handler, 
+                                            user_controller.help_verify_email_otp_to_login_handler) 
+
+register_command("fetch oo user balance" , user_controller.fetch_oo_user_balance_handler, 
+                                            user_controller.help_fetch_oo_user_balance_handler) 
+
+
 register_command("save db", db_controller.save_db_handler, db_controller.help_save_db_handler)
 register_command("initialize db", db_controller.initialize_db_handler, db_controller.help_initialize_db_handler)
 

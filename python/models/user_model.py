@@ -3,6 +3,7 @@ import sqlite3
 class UserDB:
     def __init__(self, db_file_name):
         self.conn = sqlite3.connect(db_file_name)
+        self.conn.row_factory = sqlite3.Row
         self.cursor = self.conn.cursor()
 
     def create_user(self, name, punchh_business_name, email, phone):
@@ -53,15 +54,18 @@ class UserDB:
 
 
 
-    def show_user(self, name):
+    def show_user(self, where_name, where_punchh_business_name):
         try:
             self.cursor.execute("""
                                 SELECT users.id, users.name, pb.name, users.device_id, users.email, users.password, users.phone_ext, users.phone, 
-                                       users.access_token, users.refresh_token, users.id_token, users.code_challenge, users.code_verifier 
-                                    FROM users INNER JOIN punchh_businesses AS pb ON users.punchh_business_id=pb.id
-                                WHERE users.name = ? 
-                                """, (name,))
+                                       users.access_token, users.refresh_token, users.id_token, users.code_challenge, users.code_verifier, 
+                                       pb.punchh_oauth_client_id, pb.punchh_oauth_secret, pb.oo_punchh_url 
+                                    FROM users 
+                                        INNER JOIN punchh_businesses AS pb ON users.punchh_business_id=pb.id
+                                WHERE users.name = ? AND pb.name = ?
+                                """, (where_name,where_punchh_business_name,))
             result = self.cursor.fetchone()
+
             if result:
                 return {"status": "success", "result": result}
             else:
@@ -117,7 +121,25 @@ class UserDB:
         except sqlite3.Error as e:
             return {"status": "failed", "error_message": str(e)}
 
+    def get_advanced_authentication_data(self, where_name=None, where_punchh_business_name=None) :
+        try:
+            self.cursor.execute("""
+                                SELECT users.id, users.device_id, users.email, users.password, users.phone_ext, users.phone, 
+                                       users.code_challenge, users.code_verifier, 
+                                       pb.par_identity_service_url, pb.punchh_oauth_client_id
+                                    FROM users 
+                                        INNER JOIN punchh_businesses AS pb ON users.punchh_business_id=pb.id
+                                    WHERE users.name = ? and pb.name = ?
+                                """, (where_name, where_punchh_business_name))
+            result = self.cursor.fetchone()
+            print(f"get_advanced_authentication_data(): {result.keys()}")
 
+            if result:
+                return {"status": "success", "result": result}
+            else:
+                return {"status": "failed", "error_message": "user not found"}
+        except sqlite3.Error as e:
+            return {"status": "failed", "error_message": str(e)}       
 
 
 

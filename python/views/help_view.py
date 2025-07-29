@@ -12,9 +12,10 @@ def help_view() -> str:
             show user
             login mobile user
             login online ordering user
-            get user info
+            fetch oo user balance
             update user 
-            help get email otp to login
+            get email otp to login
+            verify email otp to login
 
             - expire access token 
             - refresh access token

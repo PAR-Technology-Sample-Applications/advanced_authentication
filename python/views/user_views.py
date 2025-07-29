@@ -1,4 +1,4 @@
-
+import json
 
 def create_user_view(**params) -> str:
     if ('result' in params) :
@@ -129,11 +129,12 @@ def list_users_error_view(**params) -> str:
 def help_show_user_view(**params) -> str:
     return '''
         Description: Show details of a Punchh user with a particular name
-        Syntax: show user name=<name>
+        Syntax: show user where_name=<name> where_punchh_business_name=<punchh business name>
 
         Parameters: These are the mandatory and optional parameters for creating a user:
             MANDATORY 
-                name - The name of the user. 
+                where_name - The name of the user. 
+                where_punchh_business_name - The name of the Punchh business
                 
         Output:  TODO 
             
@@ -260,11 +261,16 @@ def get_email_otp_to_login_error_view(**params) -> str:
 def get_email_otp_to_login_view(**params) -> str:
     result = params['result']
 
+    return f"""
+                get_email_otp_to_login_view(): params: {params}
+
+            """
+
     if result['status'] == 'success':
         result_data = result['result']
 
-        return f''' 
-        {result_data}
+        return f''' Wawaweewa! Great success!
+        {result_data['email']} {result_data['par_identity_service_url']}
 
         '''
     else:
@@ -293,5 +299,91 @@ def help_get_email_otp_to_login_view() -> str :
             
 
 
+
+    '''
+
+
+def help_verify_email_otp_to_login_view() -> str :
+    return '''
+        Description: Complete the login process for a user by verifying the one time password (OTP)
+                     that was sent to their email address. 
+        Syntax: verify email otp to login where_name=<name> where_punchh_business_name=<business_name> otp_token=<otp from email>
+
+        Parameters: These are the mandatory parameters for verifying the OTP a user:
+            MANDATORY 
+                where_name - The name of the user. The user must exist in the system.
+                where_punchh_business_name - The name of the Punchh business that hosts the user. The 
+                                             Punchh business must exist in the system. 
+                otp_token - This is the one-time-token sent to the email address of this user
+
+
+                
+        Output:  TBD 
+            
+
+    '''
+
+def verify_email_otp_to_login_view(**params) -> str:
+    result = params['result']
+
+    return f"""
+                get_email_otp_to_login_view(): params: {params}
+
+            """
+    if result['status'] == 'success':
+        result_data = result['result']
+
+        return f''' Wawaweewa! Great success!
+        {result_data['email']} {result_data['par_identity_service_url']}
+
+        '''
+    else:
+        return f'''
+           verify_email_otp_to_login_view(): {params}
+        '''
+    
+def verify_email_otp_to_login_error_view(**params) -> str: 
+    if params and ('error' in params):
+        return f'''
+            verify email otp to login - error: {params['error']}
+
+            {help_get_email_otp_to_login_view()}
+        '''
+    else:
+        return f'''
+            get_email_otp_to_login_error_view(): {params} '
+        ''' 
+    
+
+def fetch_oo_user_balance_view(**params): 
+    if params and ('error' in params):
+        return f'''
+            fetch oo user balance - error: {params['error']}
+
+            {help_fetch_oo_user_balance_view()}
+        '''
+    else:
+        fetched_user_data = params['result']
+        fetched_user_data_output = json.dumps(fetched_user_data['response_body'], indent=4)
+
+        return f'''
+Online Ordering: Fetch User Balance
+{fetched_user_data_output} '
+        ''' 
+    
+def help_fetch_oo_user_balance_view(): 
+    return '''
+        Description: Fetch the user balance using the Online Ordering APIs
+        . 
+        Syntax: fetch oo user balance where_name=<name> where_punchh_business_name=<business_name>
+
+        Parameters: These are the mandatory parameters for fetching the user balance using the Online Ordering APIs
+            MANDATORY 
+                where_name - The name of the user. The user must exist in the system.
+                where_punchh_business_name - The name of the Punchh business that hosts the user. The 
+                                             Punchh business must exist in the system. 
+                
+        Output:  TBD 
+            
 
     '''
