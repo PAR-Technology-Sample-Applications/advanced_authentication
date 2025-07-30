@@ -129,7 +129,7 @@ def get_email_otp_to_login_handler(params):
         if result['status'] == 'success':
             aa_data_result = user_db.get_advanced_authentication_data(where_name=where_name, where_punchh_business_name=where_punchh_business_name)
 
-            print(f"get_email_otp_to_login_handler(): aa_data_result: {aa_data_result['result']['email']}")
+            #print(f"get_email_otp_to_login_handler(): aa_data_result: {aa_data_result['result']['email']}")
             aa_data = aa_data_result['result']
 
             api_result = advanced_authentication.get_email_otp(identity_service_url=aa_data['par_identity_service_url'], 

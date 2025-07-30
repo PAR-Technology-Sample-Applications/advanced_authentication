@@ -132,7 +132,7 @@ class UserDB:
                                     WHERE users.name = ? and pb.name = ?
                                 """, (where_name, where_punchh_business_name))
             result = self.cursor.fetchone()
-            print(f"get_advanced_authentication_data(): {result.keys()}")
+            #print(f"get_advanced_authentication_data(): {result.keys()}")
 
             if result:
                 return {"status": "success", "result": result}

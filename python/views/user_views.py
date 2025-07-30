@@ -259,24 +259,12 @@ def get_email_otp_to_login_error_view(**params) -> str:
         '''
 
 def get_email_otp_to_login_view(**params) -> str:
-    result = params['result']
-
     return f"""
-                get_email_otp_to_login_view(): params: {params}
+    Get Email OTP to Login:
+        HTTP Status: {params['result']['http_status']}
+        message: {params['result']['response_body']['data']['message']}
 
-            """
-
-    if result['status'] == 'success':
-        result_data = result['result']
-
-        return f''' Wawaweewa! Great success!
-        {result_data['email']} {result_data['par_identity_service_url']}
-
-        '''
-    else:
-        return f'''
-           get_email_otp_to_login_view(): {params}
-        '''
+"""
 
 
 
@@ -326,21 +314,26 @@ def help_verify_email_otp_to_login_view() -> str :
 def verify_email_otp_to_login_view(**params) -> str:
     result = params['result']
 
-    return f"""
-                get_email_otp_to_login_view(): params: {params}
+    if result['http_status'] == 200:
+        return f"""
+            Verify email OTP result:
+                HTTP status: {result['http_status']}
+                access token: {result['response_body']['data']['access_token']}
+
+                id token: {result['response_body']['data']['id_token']}
+
+                expires in: {result['response_body']['data']['expires_in']} seconds
+
+                refresh token: {result['response_body']['data']['refresh_token']}
 
             """
-    if result['status'] == 'success':
-        result_data = result['result']
-
-        return f''' Wawaweewa! Great success!
-        {result_data['email']} {result_data['par_identity_service_url']}
-
-        '''
     else:
-        return f'''
-           verify_email_otp_to_login_view(): {params}
-        '''
+        return f"""
+             Verify email OTP result:
+                HTTP status: {result['http_status']}
+                result: {result['response_body']['errors']}
+        """
+
     
 def verify_email_otp_to_login_error_view(**params) -> str: 
     if params and ('error' in params):

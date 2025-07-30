@@ -42,12 +42,14 @@ def get_email_otp(identity_service_url:str, device_id:str, punchh_oauth_client_i
 
     get_email_otp_response = requests.request("POST",get_email_otp_url, headers=get_email_otp_headers, data=get_email_otp_body_string)
 
-    debug_response = get_email_otp_response.content.decode()
-    debug_response_status = get_email_otp_response.status_code
+    #debug_response = get_email_otp_response.content.decode()
+    #debug_response_status = get_email_otp_response.status_code
+
+    response_body = json.loads(get_email_otp_response.content.decode())
+    response_status = get_email_otp_response.status_code
 
 
-
-    return get_email_otp_response    
+    return {"http_status": response_status, "response_body": response_body}    
 
 
 
