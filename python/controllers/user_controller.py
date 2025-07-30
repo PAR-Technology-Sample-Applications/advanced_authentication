@@ -150,10 +150,6 @@ def get_email_otp_to_login_handler(params):
 def help_get_email_otp_to_login_handler():
     print(user_views.help_get_email_otp_to_login_view())
 
-
-
-
-
 def verify_email_otp_to_login_handler(params):
     db_file_name = os.environ['DBFILE']
     user_db = user_model.UserDB(db_file_name)
@@ -198,9 +194,106 @@ def verify_email_otp_to_login_handler(params):
     else: 
         print(user_views.verify_email_otp_to_login_error_view(error="Incorrect CLI parameters"))
 
-
 def help_verify_email_otp_to_login_handler():
     print(user_views.help_verify_email_otp_to_login_view())
+
+
+
+
+
+
+def get_phone_otp_to_login_handler(params):
+    db_file_name = os.environ['DBFILE']
+    user_db = user_model.UserDB(db_file_name)
+    if (isinstance(params, list))   and (len(params) == 2) : 
+        params_dict = dict(params)
+        where_name                 = params_dict['where_name'] if "where_name" in params_dict.keys() else None
+        where_punchh_business_name = params_dict['where_punchh_business_name'] if "where_punchh_business_name" in params_dict.keys() else None
+
+        # Generate the code verifier and code challenge for the PKCE flow
+        code_verifier = pkce_utils.generate_code_verifier(32)
+        code_challenge = pkce_utils.generate_code_challenge(code_verifier)
+
+        result = user_db.update_user(where_name=where_name, where_punchh_business_name=where_punchh_business_name, 
+                                     code_challenge=code_challenge, code_verifier=code_verifier)
+        if result['status'] == 'success':
+            aa_data_result = user_db.get_advanced_authentication_data(where_name=where_name, where_punchh_business_name=where_punchh_business_name)
+            aa_data = aa_data_result['result']
+
+            api_result = advanced_authentication.get_phone_otp(identity_service_url=aa_data['par_identity_service_url'], 
+                                                               device_id=aa_data['device_id'], 
+                                                               punchh_oauth_client_id=aa_data['punchh_oauth_client_id'],
+                                                               phone_ext=aa_data['phone_ext'],
+                                                               phone=aa_data['phone'],
+                                                               code_challenge=code_challenge
+                                                               )
+
+            print(user_views.get_email_otp_to_login_view(result=api_result, params=params))
+
+            # get email otp to login handler where_name=Jay where_punchh_business_name=MS1
+        else:
+            print(user_views.get_phone_otp_to_login_error_view(error=result['error_message']))
+    else: 
+        print(user_views.get_phone_otp_to_login_error_view(error="Incorrect CLI parameters"))
+
+def help_get_phone_otp_to_login_handler():
+    print(user_views.help_get_phone_otp_to_login_view())
+
+def verify_phone_otp_to_login_handler(params):
+    db_file_name = os.environ['DBFILE']
+    user_db = user_model.UserDB(db_file_name)
+    if (isinstance(params, list))   and (len(params) == 3) : 
+        params_dict = dict(params)
+        where_name                 = params_dict['where_name'] if "where_name" in params_dict.keys() else None
+        where_punchh_business_name = params_dict['where_punchh_business_name'] if "where_punchh_business_name" in params_dict.keys() else None
+        otp_token                  = params_dict['otp_token']
+
+
+        aa_data_result = user_db.get_advanced_authentication_data(where_name=where_name, where_punchh_business_name=where_punchh_business_name)
+
+        if aa_data_result['status'] == 'success':
+            #print(f"verify_email_otp_to_login_handler(): aa_data_result: {aa_data_result['result']['email']}")
+            aa_data = aa_data_result['result']
+
+            api_result = advanced_authentication.verify_phone_otp( identity_service_url=aa_data['par_identity_service_url'], 
+                                                               device_id=aa_data['device_id'], 
+                                                               punchh_oauth_client_id=aa_data['punchh_oauth_client_id'],
+                                                               phone_ext=aa_data['phone_ext'],
+                                                               phone=aa_data['phone'],
+                                                               code_verifier=aa_data['code_verifier'], 
+                                                               otp_token=otp_token
+                                                             )
+
+            if (api_result["http_status"] == 200):
+                access_token  = api_result['response_body']['data']['access_token']
+                id_token      = api_result['response_body']['data']['id_token']
+                refresh_token = api_result['response_body']['data']['refresh_token']
+
+                user_db.update_user(where_name=where_name, where_punchh_business_name=where_punchh_business_name,
+                                    access_token=access_token, refresh_token=refresh_token, id_token=id_token
+                                   )
+
+
+                print(user_views.verify_email_otp_to_login_view(result=api_result, params=params))
+            else:
+                print(user_views.verify_email_otp_to_login_view(result=api_result, params=params))
+
+            # get email otp to login handler where_name=Jay where_punchh_business_name=MS1
+        else:
+            print(user_views.verify_email_otp_to_login_error_view(error=aa_data_result['error_message']))
+    else: 
+        print(user_views.verify_email_otp_to_login_error_view(error="Incorrect CLI parameters"))
+
+def help_verify_phone_otp_to_login_handler():
+    print(user_views.help_verify_phone_otp_to_login_view())
+
+
+
+
+
+
+
+
 
 
 

@@ -16,6 +16,8 @@ def help_view() -> str:
             update user 
             get email otp to login
             verify email otp to login
+            get phone otp to login
+            verify phone otp to login
 
             - expire access token 
             - refresh access token

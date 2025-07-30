@@ -259,15 +259,20 @@ def get_email_otp_to_login_error_view(**params) -> str:
         '''
 
 def get_email_otp_to_login_view(**params) -> str:
-    return f"""
+    if params['result']['http_status'] == 200:
+
+        return f"""
     Get Email OTP to Login:
         HTTP Status: {params['result']['http_status']}
-        message: {params['result']['response_body']['data']['message']}
+        message: {params['result']['response_body']['data']}
 
 """
-
-
-
+    else:
+        return f"""
+    Get Email OTP to Login
+        HTTP Status: {params['result']['http_status']}
+        message: {params['result']}
+        """
 
 def help_get_email_otp_to_login_view() -> str :
     return '''
@@ -289,7 +294,6 @@ def help_get_email_otp_to_login_view() -> str :
 
 
     '''
-
 
 def help_verify_email_otp_to_login_view() -> str :
     return '''
@@ -334,7 +338,6 @@ def verify_email_otp_to_login_view(**params) -> str:
                 result: {result['response_body']['errors']}
         """
 
-    
 def verify_email_otp_to_login_error_view(**params) -> str: 
     if params and ('error' in params):
         return f'''
@@ -347,6 +350,111 @@ def verify_email_otp_to_login_error_view(**params) -> str:
             get_email_otp_to_login_error_view(): {params} '
         ''' 
     
+
+
+
+
+
+def get_phone_otp_to_login_error_view(**params) -> str: 
+    if params and ('error' in params):
+        return f'''
+            get phone otp to login - error: {params['error']}
+
+            {help_get_phone_otp_to_login_view()}
+        '''
+    else:
+        return '''
+            get_phone_otp_to_login_error_view() '
+        '''
+
+def get_phone_otp_to_login_view(**params) -> str:
+    return f"""
+    Get Phone OTP to Login:
+        HTTP Status: {params['result']['http_status']}
+        message: {params['result']['response_body']['data']['message']}
+
+"""
+
+def help_get_phone_otp_to_login_view() -> str :
+    return '''
+        Description: Start login process for a user by sending a one time password (OTP)
+                     to their phone. 
+        Syntax: get phone otp to login where_name=<name> where_punchh_business_name=<business_name>
+
+        Parameters: These are the mandatory and optional parameters for updating a user:
+            MANDATORY 
+                where_name - The name of the user. The user must exist in the system.
+                where_punchh_business_name - The name of the Punchh business that hosts the user. The 
+                                             Punchh business must exist in the system. 
+
+
+                
+        Output:  None. Go check the email for this user, and a message with the OTP should appear soon. 
+            
+
+
+
+    '''
+
+def help_verify_phone_otp_to_login_view() -> str :
+    return '''
+        Description: Complete the login process for a user by verifying the one time password (OTP)
+                     that was sent to their phone. 
+        Syntax: verify phone otp to login where_name=<name> where_punchh_business_name=<business_name> otp_token=<otp from email>
+
+        Parameters: These are the mandatory parameters for verifying the OTP a user:
+            MANDATORY 
+                where_name - The name of the user. The user must exist in the system.
+                where_punchh_business_name - The name of the Punchh business that hosts the user. The 
+                                             Punchh business must exist in the system. 
+                otp_token - This is the one-time-token sent to the phone  of this user
+
+
+                
+        Output:  TBD 
+            
+
+    '''
+
+def verify_phone_otp_to_login_view(**params) -> str:
+    result = params['result']
+
+    if result['http_status'] == 200:
+        return f"""
+            Verify phone OTP result:
+                HTTP status: {result['http_status']}
+                access token: {result['response_body']['data']['access_token']}
+
+                id token: {result['response_body']['data']['id_token']}
+
+                expires in: {result['response_body']['data']['expires_in']} seconds
+
+                refresh token: {result['response_body']['data']['refresh_token']}
+
+            """
+    else:
+        return f"""
+             Verify email OTP result:
+                HTTP status: {result['http_status']}
+                result: {result['response_body']['errors']}
+        """
+
+def verify_phone_otp_to_login_error_view(**params) -> str: 
+    if params and ('error' in params):
+        return f'''
+            verify phone otp to login - error: {params['error']}
+
+            {help_get_phone_otp_to_login_view()}
+        '''
+    else:
+        return f'''
+            verify_phone_otp_to_login_error_view(): {params} '
+        ''' 
+    
+
+
+
+
 
 def fetch_oo_user_balance_view(**params): 
     if params and ('error' in params):
