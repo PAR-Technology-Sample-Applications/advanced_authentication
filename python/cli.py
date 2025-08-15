@@ -104,6 +104,11 @@ register_command("get phone otp to login" , user_controller.get_phone_otp_to_log
                                             user_controller.help_get_phone_otp_to_login_handler)
 register_command("verify phone otp to login" , user_controller.verify_phone_otp_to_login_handler, 
                                             user_controller.help_verify_phone_otp_to_login_handler) 
+
+
+register_command("refresh token" , user_controller.refresh_token_handler, 
+                                   user_controller.help_refresh_token_handler) 
+
 register_command("fetch oo user balance" , user_controller.fetch_oo_user_balance_handler, 
                                             user_controller.help_fetch_oo_user_balance_handler) 
 

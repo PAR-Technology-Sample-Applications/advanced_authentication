@@ -125,7 +125,7 @@ class UserDB:
         try:
             self.cursor.execute("""
                                 SELECT users.id, users.device_id, users.email, users.password, users.phone_ext, users.phone, 
-                                       users.code_challenge, users.code_verifier, 
+                                       users.code_challenge, users.code_verifier, users.refresh_token, users.access_token, users.id_token,
                                        pb.par_identity_service_url, pb.punchh_oauth_client_id
                                     FROM users 
                                         INNER JOIN punchh_businesses AS pb ON users.punchh_business_id=pb.id

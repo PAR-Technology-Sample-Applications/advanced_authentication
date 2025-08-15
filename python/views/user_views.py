@@ -367,6 +367,7 @@ def get_phone_otp_to_login_error_view(**params) -> str:
             get_phone_otp_to_login_error_view() '
         '''
 
+
 def get_phone_otp_to_login_view(**params) -> str:
     return f"""
     Get Phone OTP to Login:
@@ -374,6 +375,7 @@ def get_phone_otp_to_login_view(**params) -> str:
         message: {params['result']['response_body']['data']['message']}
 
 """
+
 
 def help_get_phone_otp_to_login_view() -> str :
     return '''
@@ -395,6 +397,7 @@ def help_get_phone_otp_to_login_view() -> str :
 
 
     '''
+
 
 def help_verify_phone_otp_to_login_view() -> str :
     return '''
@@ -452,6 +455,38 @@ def verify_phone_otp_to_login_error_view(**params) -> str:
         ''' 
     
 
+
+
+def help_refresh_token_view() -> str :
+    return '''
+        Description: Refresh all tokens (access_token, id_token, refresh_token). 
+        Syntax: refresh token where_name=<name> where_punchh_business_name=<business_name>
+
+        Parameters: These are the mandatory for refreshing a user's tokens:
+            MANDATORY 
+                where_name - The name of the user. The user must exist in the system.
+                where_punchh_business_name - The name of the Punchh business that hosts the user. The 
+                                             Punchh business must exist in the system. 
+
+
+                
+        Output:  None. Go check the email for this user, and a message with the OTP should appear soon. 
+            
+
+
+
+    '''
+
+
+
+
+def refresh_token_view(**params) -> str:
+    return f"""
+    Refresh Token:
+        HTTP Status: {params['result']['http_status']}
+        message: {params}
+
+"""
 
 
 

@@ -198,10 +198,6 @@ def help_verify_email_otp_to_login_handler():
     print(user_views.help_verify_email_otp_to_login_view())
 
 
-
-
-
-
 def get_phone_otp_to_login_handler(params):
     db_file_name = os.environ['DBFILE']
     user_db = user_model.UserDB(db_file_name)
@@ -238,6 +234,8 @@ def get_phone_otp_to_login_handler(params):
 
 def help_get_phone_otp_to_login_handler():
     print(user_views.help_get_phone_otp_to_login_view())
+
+
 
 def verify_phone_otp_to_login_handler(params):
     db_file_name = os.environ['DBFILE']
@@ -287,6 +285,58 @@ def verify_phone_otp_to_login_handler(params):
 def help_verify_phone_otp_to_login_handler():
     print(user_views.help_verify_phone_otp_to_login_view())
 
+
+
+
+
+def refresh_token_handler(params):
+    db_file_name = os.environ['DBFILE']
+    user_db = user_model.UserDB(db_file_name)
+    if (isinstance(params, list))   and (len(params) == 2) : 
+        params_dict = dict(params)
+        where_name                 = params_dict['where_name'] if "where_name" in params_dict.keys() else None
+        where_punchh_business_name = params_dict['where_punchh_business_name'] if "where_punchh_business_name" in params_dict.keys() else None
+
+        aa_data_result = user_db.get_advanced_authentication_data(where_name=where_name, where_punchh_business_name=where_punchh_business_name)
+
+        if aa_data_result['status'] == 'success':
+            aa_data = aa_data_result['result']
+
+            print(f"DEBUG: aa_data: {aa_data.keys()}")
+
+            api_result = advanced_authentication.refresh_token(identity_service_url=aa_data['par_identity_service_url'], 
+                                                               device_id=aa_data['device_id'], 
+                                                               punchh_oauth_client_id=aa_data['punchh_oauth_client_id'],
+                                                               refresh_token=aa_data['refresh_token']
+                                                               )
+
+            if api_result['http_status'] == 200:
+                new_access_token = api_result['response_body']['data']['access_token']
+                new_id_token = api_result['response_body']['data']['id_token']
+                new_refresh_token = api_result['response_body']['data']['refresh_token']
+
+                result = user_db.update_user(where_name=where_name, where_punchh_business_name=where_punchh_business_name,
+                                    access_token=new_access_token, refresh_token=new_refresh_token, id_token=new_id_token )
+
+                """
+                update_user(self, where_name=None, where_punchh_business_name=None, email=None, password=None,
+                               phone_ext=None, phone=None, access_token=None, refresh_token=None, id_token=None,
+                               code_challenge=None, code_verifier=None):
+                """   
+
+                print(user_views.refresh_token_view(result=api_result, params=params))
+            else:
+                print(user_views.refresh_token_view(result=api_result, params=params))
+
+        else:
+            print(user_views.get_phone_otp_to_login_error_view(error=aa_data_result['error_message']))
+    else: 
+        print(user_views.get_phone_otp_to_login_error_view(error="Incorrect CLI parameters"))
+
+
+
+def help_refresh_token_handler():
+    print(user_views.help_refresh_token_view())
 
 
 

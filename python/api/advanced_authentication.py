@@ -144,6 +144,7 @@ def get_phone_otp(identity_service_url:str, device_id:str, punchh_oauth_client_i
     return {"http_status": response_status, "response_body": response_body}    
 
 
+
 def verify_phone_otp(identity_service_url:str, device_id:str, punchh_oauth_client_id:str, 
                   phone_ext:str, phone:str, code_verifier:str, otp_token:str  ) -> requests.models.Response:
     """ Calls the Advanced Authentication API /api2/password_less/verify to verify the OTP
@@ -182,6 +183,46 @@ def verify_phone_otp(identity_service_url:str, device_id:str, punchh_oauth_clien
 
 
     verify_email_otp_response = requests.request("POST",verify_email_otp_url, headers=verify_email_otp_headers, data=verify_email_otp_body_string)
+
+    response_body = json.loads(verify_email_otp_response.content.decode())
+    response_status = verify_email_otp_response.status_code
+
+
+    return {"http_status": response_status, "response_body": response_body}    
+
+
+def refresh_token(identity_service_url:str, device_id:str, punchh_oauth_client_id:str, 
+                  refresh_token:str) -> requests.models.Response:
+    """ Calls the Advanced Authentication API /api2/password_less/verify to verify the OTP
+
+    Arguments: 
+        identity_service_url: str - This is the base URL of the Punchh identity service
+        device_id: str - This is the (made up) identifier of the user's device.
+        punchh_oauth_client_id: str -  This is the OAuth client ID of the business
+        refresh_token:str - This is the token required to refresh all tokens (id_token, access_token, refresh_token)
+    Returns: 
+        requests.models.Response  - This is the class of the HTTP response returned by a requests call. 
+    """      
+
+    refresh_token_body = {
+	                        "client": punchh_oauth_client_id,
+                            "refresh_token": refresh_token
+                         }
+
+    refresh_token_body_string = json.dumps(refresh_token_body, indent=4)
+
+    verify_email_otp_url = identity_service_url + "/api2/password_less/refresh_token"
+
+    verify_email_otp_headers = {}
+    verify_email_otp_headers["Content-Type"] = "application/json"
+    verify_email_otp_headers["Accept"] = "*/*" 
+    verify_email_otp_headers["Accept-Language"] = "en"
+    verify_email_otp_headers["punchh-app-device-id"] = device_id
+    verify_email_otp_headers["User-Agent"] = "online_ordering_user_agent"
+    verify_email_otp_headers["client-type"] = "internal_mobile_app"
+
+
+    verify_email_otp_response = requests.request("POST",verify_email_otp_url, headers=verify_email_otp_headers, data=refresh_token_body_string)
 
     response_body = json.loads(verify_email_otp_response.content.decode())
     response_status = verify_email_otp_response.status_code

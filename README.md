@@ -27,7 +27,7 @@ docker build -t punchh/devrel_advanced_auth_sample_app -f Dockerfile .
 Then run the following command to run the program. Be sure to read the output of the program. 
 
 ```
-docker run -it --rm  -v /Users/jgodse/code/repositories/devrel_advanced_auth_sample_app:/app -e DB_FILE=/db/oi_.db punchh/devrel_advanced_auth_sample_app 
+docker run -it --rm  -v /Users/jgodse/code/repositories/devrel_advanced_auth_sample_app:/app -e DBFILE=/app/python/db/data/aa_tool.db punchh/devrel_advanced_auth_sample_app 
 
 ```
 
