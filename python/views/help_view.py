@@ -10,18 +10,14 @@ def help_view() -> str:
             create user
             list users
             show user
-            login mobile user
-            login online ordering user
             fetch oo user balance
+            fetch mobile user balance
             update user 
             get email otp to login
             verify email otp to login
             get phone otp to login
             verify phone otp to login
-
-            - expire access token 
-            - refresh access token
-            - logout user
+            refresh  token
             save db
             initialize db
 

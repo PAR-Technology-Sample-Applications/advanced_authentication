@@ -5,6 +5,7 @@ from models import user_model
 from lib import pkce_utils
 from api import advanced_authentication
 from api import online_ordering
+from api import mobile
 
 
 def create_user_handler(params):
@@ -302,8 +303,6 @@ def refresh_token_handler(params):
         if aa_data_result['status'] == 'success':
             aa_data = aa_data_result['result']
 
-            print(f"DEBUG: aa_data: {aa_data.keys()}")
-
             api_result = advanced_authentication.refresh_token(identity_service_url=aa_data['par_identity_service_url'], 
                                                                device_id=aa_data['device_id'], 
                                                                punchh_oauth_client_id=aa_data['punchh_oauth_client_id'],
@@ -337,13 +336,6 @@ def refresh_token_handler(params):
 
 def help_refresh_token_handler():
     print(user_views.help_refresh_token_view())
-
-
-
-
-
-
-
 
 
 
@@ -382,6 +374,55 @@ def fetch_oo_user_balance_handler(params):
 
 def help_fetch_oo_user_balance_handler(): 
     print(user_views.help_fetch_oo_user_balance_view())
+
+
+
+
+
+def fetch_mobile_user_balance_handler(params): 
+
+    try: 
+        db_file_name = os.environ['DBFILE']
+        user_db = user_model.UserDB(db_file_name)
+
+        if (isinstance(params, list))   and (len(params) == 2) : 
+            params_dict = dict(params)
+            where_name                 = params_dict['where_name'] if "where_name" in params_dict.keys() else None
+            where_punchh_business_name = params_dict['where_punchh_business_name'] if "where_punchh_business_name" in params_dict.keys() else None
+
+            user_data_result = user_db.show_user(where_name=where_name, where_punchh_business_name=where_punchh_business_name)
+
+            if user_data_result['status'] == 'success':
+
+                access_token = user_data_result['result']['access_token']
+                id_token =  user_data_result['result']['id_token']
+                mobile_punchh_url =  user_data_result['result']['mobile_punchh_url']
+                punchh_oauth_client_id =  user_data_result['result']['punchh_oauth_client_id']
+                punchh_oauth_secret =  user_data_result['result']['punchh_oauth_secret']
+
+                api_result = mobile.fetch_mobile_user_balance(base_url=mobile_punchh_url, punchh_oauth_client_id=punchh_oauth_client_id,
+                                                                punchh_oauth_secret=punchh_oauth_secret,
+                                                                mobile_user_id_token=id_token, mobile_user_access_token=access_token)
+
+                print(user_views.fetch_mobile_user_balance_view(result=api_result))
+                return
+
+
+            else:
+                #print(f"fetch_oo_user_balance: {user_data_result['status']}")
+                raise Exception(f"user data access problem: \n{user_data_result}")
+        else:
+            raise Exception(f"Wrong parameters. params: {params}")
+
+        
+    except Exception as ex:
+        error_message = f"{ex}"
+        print(user_views.fetch_mobile_user_balance_error_view(error=error_message) )
+        return
+        
+
+def help_fetch_mobile_user_balance_handler(): 
+    print(user_views.help_fetch_mobile_user_balance_view())
 
 
 

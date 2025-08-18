@@ -59,7 +59,7 @@ class UserDB:
             self.cursor.execute("""
                                 SELECT users.id, users.name, pb.name, users.device_id, users.email, users.password, users.phone_ext, users.phone, 
                                        users.access_token, users.refresh_token, users.id_token, users.code_challenge, users.code_verifier, 
-                                       pb.punchh_oauth_client_id, pb.punchh_oauth_secret, pb.oo_punchh_url 
+                                       pb.punchh_oauth_client_id, pb.punchh_oauth_secret, pb.oo_punchh_url, pb.mobile_punchh_url 
                                     FROM users 
                                         INNER JOIN punchh_businesses AS pb ON users.punchh_business_id=pb.id
                                 WHERE users.name = ? AND pb.name = ?

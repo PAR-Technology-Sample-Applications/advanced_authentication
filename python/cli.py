@@ -83,9 +83,9 @@ register_command("update punchh business",
                  punchh_business_controller.update_punchh_business_handler, 
                  punchh_business_controller.help_update_punchh_business_handler)
 register_command("list punchh businesses" , punchh_business_controller.list_punchh_businesses_handler, 
-                                 punchh_business_controller.help_list_punchh_businesses_handler)   
+                                            punchh_business_controller.help_list_punchh_businesses_handler)   
 register_command("show punchh business" , punchh_business_controller.show_punchh_business_handler, 
-                                 punchh_business_controller.help_show_punchh_business_handler)
+                                          punchh_business_controller.help_show_punchh_business_handler)
 register_command("create user", 
                  user_controller.create_user_handler, 
                  user_controller.help_create_user_handler)
@@ -103,17 +103,19 @@ register_command("verify email otp to login" , user_controller.verify_email_otp_
 register_command("get phone otp to login" , user_controller.get_phone_otp_to_login_handler, 
                                             user_controller.help_get_phone_otp_to_login_handler)
 register_command("verify phone otp to login" , user_controller.verify_phone_otp_to_login_handler, 
-                                            user_controller.help_verify_phone_otp_to_login_handler) 
+                                               user_controller.help_verify_phone_otp_to_login_handler) 
 
 
 register_command("refresh token" , user_controller.refresh_token_handler, 
                                    user_controller.help_refresh_token_handler) 
 
 register_command("fetch oo user balance" , user_controller.fetch_oo_user_balance_handler, 
-                                            user_controller.help_fetch_oo_user_balance_handler) 
+                                           user_controller.help_fetch_oo_user_balance_handler) 
 
+register_command("fetch mobile user balance" , user_controller.fetch_mobile_user_balance_handler, 
+                                               user_controller.help_fetch_mobile_user_balance_handler) 
 
-register_command("save db", db_controller.save_db_handler, db_controller.help_save_db_handler)
+register_command("save db",       db_controller.save_db_handler, db_controller.help_save_db_handler)
 register_command("initialize db", db_controller.initialize_db_handler, db_controller.help_initialize_db_handler)
 
 

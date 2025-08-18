@@ -507,6 +507,7 @@ Online Ordering: Fetch User Balance
 {fetched_user_data_output} '
         ''' 
     
+
 def help_fetch_oo_user_balance_view(): 
     return '''
         Description: Fetch the user balance using the Online Ordering APIs
@@ -523,3 +524,57 @@ def help_fetch_oo_user_balance_view():
             
 
     '''
+
+
+
+
+
+
+def fetch_mobile_user_balance_view(**params): 
+    if params and ('error' in params):
+        return f'''
+            fetch mobile user balance - error: {params['error']}
+
+            {help_fetch_mobile_user_balance_view()}
+        '''
+    else:
+        fetched_user_data = params['result']
+        fetched_user_data_output = json.dumps(fetched_user_data['response_body'], indent=4)
+
+        return f'''
+Mobile: Fetch User Balance
+{fetched_user_data_output} '
+        ''' 
+    
+def fetch_mobile_user_balance_error_view(**params): 
+    if params and ('error' in params):
+        return f'''
+            fetch mobile user balance - error: {params}
+
+            {help_fetch_mobile_user_balance_view()}
+        '''
+    else:
+         return f'''
+            fetch mobile user balance - error: params: {params}
+
+            {help_fetch_mobile_user_balance_view()}
+        '''
+    
+    
+def help_fetch_mobile_user_balance_view(): 
+    return '''
+        Description: Fetch the user balance using the Mobile APIs
+        . 
+        Syntax: fetch mobile user balance where_name=<name> where_punchh_business_name=<business_name>
+
+        Parameters: These are the mandatory parameters for fetching the user balance using the Mobile APIs
+            MANDATORY 
+                where_name - The name of the user. The user must exist in the system.
+                where_punchh_business_name - The name of the Punchh business that hosts the user. The 
+                                             Punchh business must exist in the system. 
+                
+        Output:  TBD 
+            
+
+    '''
+
