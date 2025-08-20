@@ -41,8 +41,7 @@ def create_punchh_business_view(**params) -> str:
         
         if params['result']['status'] == "success" :
             return f'''
-                New Punchh business successfully created 
-                {params}
+                New Punchh business {params['params'][0][1]} successfully created. 
 
             '''            
 
@@ -66,8 +65,8 @@ def help_create_punchh_business_view(**params) -> str:
                     with a "update punchh business" command:
             MANDATORY 
                 name - This is the name of a Punchh business. e.g. <name> could be "MS2". 
-            OPTIONAL
                 dashboard_url - This is the URL of the Punchh dashboard
+            OPTIONAL
                 mobile_punchh_url - This is the URL with which to access Punchh Mobile APIs.
                 oo_punchh_url - This is the URL with which to access Punchh Online Ordering APIs. 
                 par_identity_service_url - This is the URL for the PAR Identity Service.
@@ -97,8 +96,13 @@ def list_punchh_businesses_view(**params) -> str:
             headers = "     id    name              dashboard_url"
             rows=""
             for row in params['result']:
-                rows += f"  {row[0]:>5}    {row[1]:<12.12}    {row[2]:<30.30} \n" 
-
+                if len(row) == 3:
+                    rows += f"  {row[0]:>5}    {row[1]:<20.20}    {row[2]:<30.30} \n" 
+                elif (len(row) == 2):
+                    rows += f"  {row[0]:>5}    {row[1]:<20.20} \n"
+                else:
+                    rows += f" error  {row}"
+                
             return f'''
 List punchh businesses. {params['message']}
 {headers}

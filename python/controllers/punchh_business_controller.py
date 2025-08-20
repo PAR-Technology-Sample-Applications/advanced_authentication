@@ -6,32 +6,39 @@ from models import punchh_business_model
 
 
 def create_punchh_business_handler(params):
-    db_file_name = os.environ['DBFILE']
-    punchh_business_db = punchh_business_model.PunchhBusinessDB(db_file_name)
+    try:
+        db_file_name = os.environ['DBFILE']
+        punchh_business_db = punchh_business_model.PunchhBusinessDB(db_file_name)
 
-    if (isinstance(params, list))   and (len(params) >= 1) :
-        params_dict = dict(params)
-        params_keys = params_dict.keys()
+        if (isinstance(params, list))   and (len(params) >= 1) :
+            params_dict = dict(params)
+            params_keys = params_dict.keys()
+                
+            name = params_dict['name'] if "name" in params_dict.keys() else None
+            dashboard_url            = params_dict['dashboard_url'] if "dashboard_url" in params_keys else None
+            mobile_punchh_url        = params_dict['mobile_punchh_url'] if "mobile_punchh_url" in params_keys else None
+            oo_punchh_url            = params_dict['oo_punchh_url'] if "oo_punchh_url" in params_keys else None
+            par_identity_service_url = params_dict['par_identity_service_url'] if "par_identity_service_url" in params_keys else None
+            punchh_oauth_client_id   = params_dict['punchh_oauth_client_id'] if "punchh_oauth_client_id" in params_keys else None
+            punchh_oauth_secret      = params_dict['punchh_oauth_secret'] if "punchh_oauth_secret" in params_keys else None
 
-        name = params_dict['name'] if "name" in params_dict.keys() else None
-        dashboard_url            = params_dict['dashboard_url'] if "dashboard_url" in params_keys else None
-        mobile_punchh_url        = params_dict['mobile_punchh_url'] if "mobile_punchh_url" in params_keys else None
-        oo_punchh_url            = params_dict['oo_punchh_url'] if "oo_punchh_url" in params_keys else None
-        par_identity_service_url = params_dict['par_identity_service_url'] if "par_identity_service_url" in params_keys else None
-        punchh_oauth_client_id   = params_dict['punchh_oauth_client_id'] if "punchh_oauth_client_id" in params_keys else None
-        punchh_oauth_secret      = params_dict['punchh_oauth_secret'] if "punchh_oauth_secret" in params_keys else None
-
-        result = punchh_business_db.create_punchh_business(name=name, dashboard_url=dashboard_url, 
-                                                           mobile_punchh_url=mobile_punchh_url, oo_punchh_url=oo_punchh_url,
-                                                           par_identity_service_url=par_identity_service_url, 
-                                                           punchh_oauth_client_id=punchh_oauth_client_id, punchh_oauth_secret=punchh_oauth_secret)
-        
-        if result['status'] == 'success':
-            print(punchh_business_views.create_punchh_business_view(result=result, params=params))
-        else:
-            print(punchh_business_views.create_punchh_business_error_view(error=result['error_message']))
-    else: 
-        print(punchh_business_views.create_punchh_business_error_view(error="Incorrect CLI parameters"))
+            if ( (name==None) or (dashboard_url==None) ):
+                raise Exception("create punchh business: name and/or dashboard_url parameters are missing")
+            else: 
+                result = punchh_business_db.create_punchh_business(name=name, dashboard_url=dashboard_url, 
+                                                            mobile_punchh_url=mobile_punchh_url, oo_punchh_url=oo_punchh_url,
+                                                            par_identity_service_url=par_identity_service_url, 
+                                                            punchh_oauth_client_id=punchh_oauth_client_id, punchh_oauth_secret=punchh_oauth_secret)
+            
+                if result['status'] == 'success':
+                    print(punchh_business_views.create_punchh_business_view(result=result, params=params))
+                else:
+                    print(punchh_business_views.create_punchh_business_error_view(error=result['error_message']))
+        else: 
+            #print(punchh_business_views.create_punchh_business_error_view(error="Incorrect CLI parameters"))
+            raise Exception("Incorrect CLI parameters ")
+    except Exception as e:
+            print(punchh_business_views.create_punchh_business_error_view(error=f"{e}") )
 
 # create punchh business name="GGG1" dashboard_url="https://abc.def.com/GGG1" par_identity_service_url="https://id.punchh.io"
 
