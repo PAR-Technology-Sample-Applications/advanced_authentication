@@ -78,22 +78,23 @@ def help_list_punchh_businesses_handler():
 
 
 def show_punchh_business_handler(params):
-    db_file_name = os.environ['DBFILE']
-    punchh_business_db = punchh_business_model.PunchhBusinessDB(db_file_name)
-    if (isinstance(params, list)) : 
-        if (len(params) == 1) and (params[0][0] == 'name') :
-            result = punchh_business_db.show_punchh_business(name=params[0][1])
+    try:
+        db_file_name = os.environ['DBFILE']
+        punchh_business_db = punchh_business_model.PunchhBusinessDB(db_file_name)
+        if (isinstance(params, list)) : 
+            if (len(params) == 1) and (params[0][0] == 'name') :
+                result = punchh_business_db.show_punchh_business(name=params[0][1])
+            else:
+                raise Exception("Incorrect CLI parameters")
+            
+            if result['status'] == 'success':
+                print(punchh_business_views.show_punchh_business_view(result=result) )
+            else:
+                raise Exception(f"database access failed: {result['error_message']}, business name: {params[0][1]}")
         else:
             print(punchh_business_views.show_punchh_business_error_view(error="Incorrect CLI parameters"))
-            return
-        
-        if result['status'] == 'success':
-            print(punchh_business_views.show_punchh_business_view(result=result) )
-        else:
-            print(punchh_business_views.show_punchh_business_error_view(error=result['error_message']))
-    else:
-        print(punchh_business_views.show_punchh_business_error_view(error="Incorrect CLI parameters"))
-
+    except Exception as e:
+        print(punchh_business_views.show_punchh_business_error_view(error=f" {e}"))
 
 
 
