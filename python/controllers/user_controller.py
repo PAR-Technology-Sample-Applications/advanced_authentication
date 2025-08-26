@@ -9,30 +9,32 @@ from api import mobile
 
 
 def create_user_handler(params):
-    db_file_name = os.environ['DBFILE']
-    user_db = user_model.UserDB(db_file_name)
+    try: 
+        db_file_name = os.environ['DBFILE']
+        user_db = user_model.UserDB(db_file_name)
 
-    if (isinstance(params, list))   and (len(params) >= 2) :
-        params_dict = dict(params)
-        params_keys = params_dict.keys()
+        if (isinstance(params, list))   and (len(params) >= 2) :
+            params_dict = dict(params)
+            params_keys = params_dict.keys()
 
-        name                     = params_dict['name'] if "name" in params_dict.keys() else None
-        punchh_business_name     = params_dict['punchh_business_name'] if "punchh_business_name" in params_keys else None
-        email                    = params_dict['email'] if "email" in params_keys else None
-        password                 = params_dict['password'] if "password" in params_keys else None
-        phone_ext                = params_dict['phone_ext'] if "phone_ext" in params_keys else None
-        phone                    = params_dict['phone'] if "phone" in params_keys else None
+            name                     = params_dict['name'] if "name" in params_dict.keys() else None
+            punchh_business_name     = params_dict['punchh_business_name'] if "punchh_business_name" in params_keys else None
+            email                    = params_dict['email'] if "email" in params_keys else None
+            password                 = params_dict['password'] if "password" in params_keys else None
+            phone_ext                = params_dict['phone_ext'] if "phone_ext" in params_keys else None
+            phone                    = params_dict['phone'] if "phone" in params_keys else None
 
-        result = user_db.create_user(name=name, punchh_business_name=punchh_business_name, 
-                                    email=email, password=password, phone_ext=phone_ext, phone=phone)
-        
-        if result['status'] == 'success':
-            print(user_views.create_user_view(result=result, params=params))
-        else:
-            print(user_views.create_user_error_view(error=result['error']))
-    else: 
-        print(user_views.create_user_error_view(error="Incorrect CLI parameters"))
-
+            result = user_db.create_user(name=name, punchh_business_name=punchh_business_name, 
+                                        email=email, phone_ext=phone_ext, phone=phone)
+            
+            if result['status'] == 'success':
+                print(user_views.create_user_view(result=result, params=params))
+            else:
+                raise Exception(f"database: {result['error']}")
+        else: 
+            raise Exception("Incorrect number of CLI parameters")
+    except Exception as e:
+        print(user_views.create_user_error_view(error=f"{e}"))
 # create user name="Morarji Desai" punchh_business_name=GGG1 email=md@gov.in.com phone=6135551236
 
 
@@ -65,21 +67,25 @@ def help_list_users_handler():
     print(user_views.help_list_users_view())
 
 def show_user_handler(params):
-    db_file_name = os.environ['DBFILE']
-    user_db = user_model.UserDB(db_file_name)
-    if (isinstance(params, list))   and (len(params) == 2) : 
-        if (params[0][0] == 'where_name') and (params[1][0]=='where_punchh_business_name') :
-            result = user_db.show_user(where_name=params[0][1], where_punchh_business_name=params[1][1])
+    try:
+        db_file_name = os.environ['DBFILE']
+        user_db = user_model.UserDB(db_file_name)
+        if (isinstance(params, list))   and (len(params) == 2) : 
+            if (params[0][0] == 'where_name') and (params[1][0]=='where_punchh_business_name') :
+                result = user_db.show_user(where_name=params[0][1], where_punchh_business_name=params[1][1])
+            else:
+                raise Exception(f"Incorrect CLI parameters: {params}")
+            
+            if result['status'] == 'success':
+                print(user_views.show_user_view(result=result) )
+            else:
+                raise Exception(f"database: {result['error']}")
         else:
-            print(user_views.show_user_error_view(error="Incorrect CLI parameters"))
-            return
-        
-        if result['status'] == 'success':
-            print(user_views.show_user_view(result=result) )
-        else:
-            print(user_views.show_user_error_view(error=result['error']))
-    else:
-        print(user_views.show_user_error_view(error="Incorrect CLI parameters"))
+            raise Exception(f"Incorrect number of CLI parameters")
+            
+    except Exception as e:
+            print(user_views.show_user_error_view(error=f"{e}"))
+
 
 def help_show_user_handler():
     print(user_views.help_show_user_view())

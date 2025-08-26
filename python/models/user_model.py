@@ -6,7 +6,7 @@ class UserDB:
         self.conn.row_factory = sqlite3.Row
         self.cursor = self.conn.cursor()
 
-    def create_user(self, name, punchh_business_name, email, phone):
+    def create_user(self, name, punchh_business_name, email, phone, phone_ext):
         try:
             self.cursor.execute('''SELECT id FROM punchh_businesses WHERE name=?
                                 ''', (punchh_business_name,))
@@ -17,9 +17,9 @@ class UserDB:
                 return {"status": "failed", "error": f"There is no business named: {punchh_business_name}"}
 
             self.cursor.execute('''
-                INSERT INTO users (name, punchh_business_id, email, phone)
-                VALUES (?, ?, ?, ?)
-            ''', (name, punchh_business_id, email, phone))
+                INSERT INTO users (name, punchh_business_id, email, phone, phone_ext)
+                VALUES (?, ?, ?, ?, ?)
+            ''', (name, punchh_business_id, email, phone, phone_ext))
             self.conn.commit()
             self.conn.close()
             return {"status": "success", "message": "user created successfully"}
