@@ -29,7 +29,7 @@ def create_user_handler(params):
         if result['status'] == 'success':
             print(user_views.create_user_view(result=result, params=params))
         else:
-            print(user_views.create_user_error_view(error=result['error_message']))
+            print(user_views.create_user_error_view(error=result['error']))
     else: 
         print(user_views.create_user_error_view(error="Incorrect CLI parameters"))
 
@@ -57,7 +57,7 @@ def list_users_handler(params):
                                                message=result['message']) 
                 )
         else:
-            print(user_views.list_users_error_view(error=result['error_message']))
+            print(user_views.list_users_error_view(error=result['error']))
     else:
         print(user_views.list_users_error_view(error="Incorrect CLI parameters"))
 
@@ -77,7 +77,7 @@ def show_user_handler(params):
         if result['status'] == 'success':
             print(user_views.show_user_view(result=result) )
         else:
-            print(user_views.show_user_error_view(error=result['error_message']))
+            print(user_views.show_user_error_view(error=result['error']))
     else:
         print(user_views.show_user_error_view(error="Incorrect CLI parameters"))
 
@@ -86,28 +86,39 @@ def help_show_user_handler():
 
 
 def update_user_handler(params):
-    db_file_name = os.environ['DBFILE']
-    user_db = user_model.UserDB(db_file_name)
-    if (isinstance(params, list))   and (len(params) >= 2) : 
-        params_dict = dict(params)
+    try:
+        db_file_name = os.environ['DBFILE']
+        user_db = user_model.UserDB(db_file_name)
+        if (isinstance(params, list))   and (len(params) >= 2) : 
+            params_dict = dict(params)
 
-        where_name                 = params_dict['where_name'] if "where_name" in params_dict.keys() else None
-        where_punchh_business_name = params_dict['where_punchh_business_name'] if "where_punchh_business_name" in params_dict.keys() else None
-        email                      = params_dict['email'] if "email" in params_dict.keys() else None
-        password                   = params_dict['password'] if "password" in params_dict.keys() else None
-        phone_ext                  = params_dict['phone_ext'] if "phone_ext" in params_dict.keys() else None
-        phone                      = params_dict['phone'] if "phone" in params_dict.keys() else None
+            where_name                 = params_dict['where_name'] if "where_name" in params_dict.keys() else None
+            where_punchh_business_name = params_dict['where_punchh_business_name'] if "where_punchh_business_name" in params_dict.keys() else None
+            email                      = params_dict['email'] if "email" in params_dict.keys() else None
+            password                   = params_dict['password'] if "password" in params_dict.keys() else None
+            phone_ext                  = params_dict['phone_ext'] if "phone_ext" in params_dict.keys() else None
+            phone                      = params_dict['phone'] if "phone" in params_dict.keys() else None
 
-        result = user_db.update_user(where_name=where_name, where_punchh_business_name=where_punchh_business_name, 
-                                     email=email, password=password, phone_ext=phone_ext, phone=phone)
-        
-        if result['status'] == 'success':
-            print(user_views.update_user_view(result=result, params=params))
-        else:
-            print(user_views.update_user_error_view(error=result['error_message']))
-    else: 
-        print(user_views.update_user_error_view(error="Incorrect CLI parameters"))
+            if ( (where_name is not None) and 
+                 (where_punchh_business_name is not None) and 
+                 ( (email is not None) or (phone is not None) or (phone_ext is not None) ) ):
 
+                result = user_db.update_user(where_name=where_name, where_punchh_business_name=where_punchh_business_name, 
+                                            email=email, password=password, phone_ext=phone_ext, phone=phone)
+                
+                if result['status'] == 'success':
+                    print(user_views.update_user_view(result=result, params=params))
+                else:
+                    #print(user_views.update_user_error_view(error=result['error']))
+                    raise Exception(result['error'])
+            
+            else:
+                raise Exception("update user: Incorrect CLI parameters ")
+        else: 
+            #print(user_views.update_user_error_view(error="Incorrect CLI parameters"))
+            raise Exception("update user: Incorrect number of CLI parameters ")
+    except Exception as e:
+        print(user_views.update_user_error_view(error=f"{e}"))
 
 def help_update_user_handler():
     print(user_views.help_update_user_view())
@@ -144,7 +155,7 @@ def get_email_otp_to_login_handler(params):
 
             # get email otp to login handler where_name=Jay where_punchh_business_name=MS1
         else:
-            print(user_views.get_email_otp_to_login_error_view(error=result['error_message']))
+            print(user_views.get_email_otp_to_login_error_view(error=result['error']))
     else: 
         print(user_views.get_email_otp_to_login_error_view(error="Incorrect CLI parameters"))
 
@@ -191,7 +202,7 @@ def verify_email_otp_to_login_handler(params):
 
             # get email otp to login handler where_name=Jay where_punchh_business_name=MS1
         else:
-            print(user_views.verify_email_otp_to_login_error_view(error=aa_data_result['error_message']))
+            print(user_views.verify_email_otp_to_login_error_view(error=aa_data_result['error']))
     else: 
         print(user_views.verify_email_otp_to_login_error_view(error="Incorrect CLI parameters"))
 
@@ -229,7 +240,7 @@ def get_phone_otp_to_login_handler(params):
 
             # get email otp to login handler where_name=Jay where_punchh_business_name=MS1
         else:
-            print(user_views.get_phone_otp_to_login_error_view(error=result['error_message']))
+            print(user_views.get_phone_otp_to_login_error_view(error=result['error']))
     else: 
         print(user_views.get_phone_otp_to_login_error_view(error="Incorrect CLI parameters"))
 
@@ -279,7 +290,7 @@ def verify_phone_otp_to_login_handler(params):
 
             # get email otp to login handler where_name=Jay where_punchh_business_name=MS1
         else:
-            print(user_views.verify_email_otp_to_login_error_view(error=aa_data_result['error_message']))
+            print(user_views.verify_email_otp_to_login_error_view(error=aa_data_result['error']))
     else: 
         print(user_views.verify_email_otp_to_login_error_view(error="Incorrect CLI parameters"))
 
@@ -328,7 +339,7 @@ def refresh_token_handler(params):
                 print(user_views.refresh_token_view(result=api_result, params=params))
 
         else:
-            print(user_views.get_phone_otp_to_login_error_view(error=aa_data_result['error_message']))
+            print(user_views.get_phone_otp_to_login_error_view(error=aa_data_result['error']))
     else: 
         print(user_views.get_phone_otp_to_login_error_view(error="Incorrect CLI parameters"))
 
@@ -416,8 +427,8 @@ def fetch_mobile_user_balance_handler(params):
 
         
     except Exception as ex:
-        error_message = f"{ex}"
-        print(user_views.fetch_mobile_user_balance_error_view(error=error_message) )
+        error = f"{ex}"
+        print(user_views.fetch_mobile_user_balance_error_view(error=error) )
         return
         
 

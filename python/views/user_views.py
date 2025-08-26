@@ -80,15 +80,15 @@ def list_users_view(**params) -> str:
         
         if params['status'] == "success" and ('message' in params) and ('result' in params):
 #"users.id, users.name, pb.name, users.email, users.phone"
-            headers = "     id    name         business       email                phone"
+            headers = "    id    name              business              email               phone"
             rows=""
             for row in params['result']:
-                rows += f"  {row[0]:>5}    {row[1]:<12.12}  {row[2]:<12.12}  {row[3]:<18.18}  {row[4]:<16.16} \n" 
+                rows += f"  {row[0]:>4}    {row[1]:<16.16}  {row[2]:<16.16}  {row[3]:<22.22}  {row[4]:<13.13} \n" 
 
             return f'''
 List users. {params['message']}
 {headers}
-===========================================================================
+=====================================================================================
 {rows}
 
             '''            

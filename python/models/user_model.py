@@ -14,16 +14,18 @@ class UserDB:
             if result and len(result) ==1:
                 punchh_business_id = result[0]
             else:
-                return {"status": "failed", "error_message": f"There is no business named: {punchh_business_name}"}
+                return {"status": "failed", "error": f"There is no business named: {punchh_business_name}"}
 
             self.cursor.execute('''
                 INSERT INTO users (name, punchh_business_id, email, phone)
                 VALUES (?, ?, ?, ?)
             ''', (name, punchh_business_id, email, phone))
             self.conn.commit()
+            self.conn.close()
             return {"status": "success", "message": "user created successfully"}
         except sqlite3.IntegrityError as e:
-            return {"status": "failed", "error_message": str(e)}
+            self.conn.close()
+            return {"status": "failed", "error": str(e)}
 
     def list_users(self, query=None):
         try:
@@ -35,6 +37,7 @@ class UserDB:
                                         
                                     """)
                 result = self.cursor.fetchall()
+                self.conn.close()
                 return {"status": "success", "result": result, "message": f"There are {len(result)} rows"}
             else:
                 dbquery = """SELECT users.id, users.name, pb.name, users.email, users.phone
@@ -46,9 +49,11 @@ class UserDB:
                 query_parameter = f"%{query}%"
                 self.cursor.execute(dbquery, (query_parameter, query_parameter, query_parameter))
                 result = self.cursor.fetchall()
+                self.conn.close()
                 return {"status": "success", "result": result, "message": f"There are {len(result)} rows"}
         except Exception as e:
-            return {"status": "failed", "error_message": str(e)}
+            self.conn.close()
+            return {"status": "failed", "error": str(e)}
 
 
 
@@ -65,13 +70,15 @@ class UserDB:
                                 WHERE users.name = ? AND pb.name = ?
                                 """, (where_name,where_punchh_business_name,))
             result = self.cursor.fetchone()
+            self.conn.close()
 
             if result:
                 return {"status": "success", "result": result}
             else:
-                return {"status": "failed", "error_message": "user not found"}
+                return {"status": "failed", "error": "user not found"}
         except sqlite3.Error as e:
-            return {"status": "failed", "error_message": str(e)}
+            self.conn.close()
+            return {"status": "failed", "error": str(e)}
 
 
     def update_user(self, where_name=None, where_punchh_business_name=None, email=None, password=None,
@@ -86,7 +93,8 @@ class UserDB:
             if result and len(result) ==1:
                 punchh_business_id = result[0]
             else:
-                return {"status": "failed", "error_message": f"There is no business named: {where_punchh_business_name}"}
+                self.conn.close()
+                return {"status": "failed", "error": f"There is no business named: {where_punchh_business_name}"}
 
             if email:
                 update_result = self.cursor.execute('UPDATE users SET email = ? WHERE name = ? AND punchh_business_id = ?', 
@@ -117,9 +125,11 @@ class UserDB:
                                     (code_verifier, where_name, punchh_business_id))   
 
             self.conn.commit() # TODO This might not work. Might have to do a conn.commit() after each curosor.execute()
+            self.conn.close()
             return {"status": "success", "result": f"User {where_name}, on business: {where_punchh_business_name} updated successfully"}
         except sqlite3.Error as e:
-            return {"status": "failed", "error_message": str(e)}
+            self.conn.close()
+            return {"status": "failed", "error": str(e)}
 
     def get_advanced_authentication_data(self, where_name=None, where_punchh_business_name=None) :
         try:
@@ -132,14 +142,16 @@ class UserDB:
                                     WHERE users.name = ? and pb.name = ?
                                 """, (where_name, where_punchh_business_name))
             result = self.cursor.fetchone()
+            self.conn.close()
             #print(f"get_advanced_authentication_data(): {result.keys()}")
 
             if result:
                 return {"status": "success", "result": result}
             else:
-                return {"status": "failed", "error_message": "user not found"}
+                return {"status": "failed", "error": "user not found"}
         except sqlite3.Error as e:
-            return {"status": "failed", "error_message": str(e)}       
+            self.conn.close()
+            return {"status": "failed", "error": str(e)}       
 
 
 
@@ -150,9 +162,11 @@ class UserDB:
         try:
             self.cursor.execute('DELETE FROM users WHERE id = ?', (user_id,))
             self.conn.commit()
+            self.conn.close()
             return {"status": "success", "result": "user deleted successfully"}
         except sqlite3.Error as e:
-            return {"status": "failed", "error_message": str(e)}
+            self.conn.close()
+            return {"status": "failed", "error": str(e)}
 
     def close(self):
         self.conn.close()

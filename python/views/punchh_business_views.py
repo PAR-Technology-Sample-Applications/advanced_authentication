@@ -82,12 +82,12 @@ def help_create_punchh_business_view(**params) -> str:
 def list_punchh_businesses_view(**params) -> str:
 
     if ('status' in params) :
-        if params['status'] == "failed" and params['error_message']:
+        if params['status'] == "failed" and params['error']:
             return f'''
                 list punchh businesses failed.
 
                 Error: 
-                {params['error_message']}
+                {params['error']}
 
             '''
         
@@ -236,7 +236,7 @@ def update_punchh_business_view(**params) -> str:
 def update_punchh_business_error_view(**params) -> str: 
     if params and ('error' in params):
         return f'''
-            update_punchh_business_error_view() : {params['error']}
+            update punchh business: error: {params['error']}
 
             {help_update_punchh_business_view()}
         '''

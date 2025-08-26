@@ -4,7 +4,7 @@ def help_view() -> str:
             help
             exit
             create punchh business
-            update punchh business set
+            update punchh business 
             list punchh businesses
             show punchh business
             create user

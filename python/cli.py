@@ -53,7 +53,7 @@ def parse_command(command):
 def dispatch_command(command):
     #print(f"dispatch_command({command})")
     main_command, params, is_help_command = parse_command(command)
-
+    
     #print(f"dispatch_command: {main_command}, {params}, {is_help_command})")
     if main_command in command_registry:
         if is_help_command:
@@ -67,7 +67,8 @@ def dispatch_command(command):
             command_handler = command_registry[main_command]['handler']
             command_handler(params)
     else:
-        print("Unknown command:", main_command)
+        print("Unknown command:", command)
+        print(help_view.help_view())
 
 # Example command handlers
 

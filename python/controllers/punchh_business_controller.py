@@ -33,7 +33,7 @@ def create_punchh_business_handler(params):
                 if result['status'] == 'success':
                     print(punchh_business_views.create_punchh_business_view(result=result, params=params))
                 else:
-                    print(punchh_business_views.create_punchh_business_error_view(error=result['error_message']))
+                    print(punchh_business_views.create_punchh_business_error_view(error=result['error']))
         else: 
             #print(punchh_business_views.create_punchh_business_error_view(error="Incorrect CLI parameters"))
             raise Exception("Incorrect CLI parameters ")
@@ -69,7 +69,7 @@ def list_punchh_businesses_handler(params):
                                                message=result['message']) 
                 )
         else:
-            print(punchh_business_views.create_punchh_business_error_view(error=result['error_message']))
+            print(punchh_business_views.create_punchh_business_error_view(error=result['error']))
     else:
         print(punchh_business_views.create_punchh_business_error_view(error="Incorrect CLI parameters"))
 
@@ -90,7 +90,7 @@ def show_punchh_business_handler(params):
             if result['status'] == 'success':
                 print(punchh_business_views.show_punchh_business_view(result=result) )
             else:
-                raise Exception(f"database access failed: {result['error_message']}, business name: {params[0][1]}")
+                raise Exception(f"database access failed: {result['error']}, business name: {params[0][1]}")
         else:
             print(punchh_business_views.show_punchh_business_error_view(error="Incorrect CLI parameters"))
     except Exception as e:
@@ -103,31 +103,50 @@ def help_show_punchh_business_handler():
 
 
 def update_punchh_business_handler(params):
-    db_file_name = os.environ['DBFILE']
-    punchh_business_db = punchh_business_model.PunchhBusinessDB(db_file_name)
-    if (isinstance(params, list))   and (len(params) >= 2) : 
-        params_dict = dict(params)
+    try:
+        db_file_name = os.environ['DBFILE']
+        punchh_business_db = punchh_business_model.PunchhBusinessDB(db_file_name)
+        if (isinstance(params, list))   and (len(params) >= 2) : 
+            params_dict = dict(params)
 
-        where_name               = params_dict['where_name'] if "where_name" in params_dict.keys() else None
-        dashboard_url            = params_dict['dashboard_url'] if "dashboard_url" in params_dict.keys() else None
-        mobile_punchh_url        = params_dict['mobile_punchh_url'] if "mobile_punchh_url" in params_dict.keys() else None
-        oo_punchh_url            = params_dict['oo_punchh_url'] if "oo_punchh_url" in params_dict.keys() else None
-        par_identity_service_url = params_dict['par_identity_service_url'] if "par_identity_service_url" in params_dict.keys() else None
-        punchh_oauth_client_id   = params_dict['punchh_oauth_client_id'] if "punchh_oauth_client_id" in params_dict.keys() else None
-        punchh_oauth_secret      = params_dict['punchh_oauth_secret'] if "punchh_oauth_secret" in params_dict.keys() else None
+            where_name               = params_dict['where_name'] if "where_name" in params_dict.keys() else None
+            dashboard_url            = params_dict['dashboard_url'] if "dashboard_url" in params_dict.keys() else None
+            mobile_punchh_url        = params_dict['mobile_punchh_url'] if "mobile_punchh_url" in params_dict.keys() else None
+            oo_punchh_url            = params_dict['oo_punchh_url'] if "oo_punchh_url" in params_dict.keys() else None
+            par_identity_service_url = params_dict['par_identity_service_url'] if "par_identity_service_url" in params_dict.keys() else None
+            punchh_oauth_client_id   = params_dict['punchh_oauth_client_id'] if "punchh_oauth_client_id" in params_dict.keys() else None
+            punchh_oauth_secret      = params_dict['punchh_oauth_secret'] if "punchh_oauth_secret" in params_dict.keys() else None
 
-        result = punchh_business_db.update_punchh_business(where_name=where_name, dashboard_url=dashboard_url, 
-                                                           mobile_punchh_url=mobile_punchh_url, oo_punchh_url=oo_punchh_url,
-                                                           par_identity_service_url=par_identity_service_url, 
-                                                           punchh_oauth_client_id=punchh_oauth_client_id, punchh_oauth_secret=punchh_oauth_secret)
-        
-        if result['status'] == 'success':
-            print(punchh_business_views.update_punchh_business_view(result=result, params=params))
-        else:
-            print(punchh_business_views.update_punchh_business_error_view(error=result['error_message']))
-    else: 
-        print(punchh_business_views.update_punchh_business_error_view(error="Incorrect CLI parameters"))
+            if ( (where_name is not None) and
+                 ( (dashboard_url is not None) or (mobile_punchh_url is not None) or (oo_punchh_url is not None) or 
+                   (par_identity_service_url is not None) or (punchh_oauth_client_id is not None) or 
+                   (punchh_oauth_secret is not None) ) ):
+                
+                #print(f"DEBUG: Before model call: update_punchh_business_handler(): where_name: {where_name}")
 
+
+                result = punchh_business_db.update_punchh_business(where_name=where_name, dashboard_url=dashboard_url, 
+                                                                mobile_punchh_url=mobile_punchh_url, oo_punchh_url=oo_punchh_url,
+                                                                par_identity_service_url=par_identity_service_url, 
+                                                                punchh_oauth_client_id=punchh_oauth_client_id, punchh_oauth_secret=punchh_oauth_secret)
+                
+                #print(f"DEBUG: update_punchh_business_handler(): where_name: {where_name}")
+
+                if result['status'] == 'success':
+                    print(punchh_business_views.update_punchh_business_view(result=result, params=params))
+                else:
+                    #print(punchh_business_views.update_punchh_business_error_view(error=result['error']))
+                    raise Exception(result['error'])
+            else:
+                print(f"DEBUG: update_punchh_business_handler(): {result}")
+                raise Exception(result['error']) 
+
+        else: 
+            #print(punchh_business_views.update_punchh_business_error_view(error="Incorrect CLI parameters"))
+            raise Exception(f"Incorrect CLI parameters ")
+
+    except Exception as e:
+        print(punchh_business_views.update_punchh_business_error_view(error=f"Incorrect number of CLI parameters: {e}"))
 
 # update punchh business where_name=GGG1 punchh_oauth_client_id=aaYYaaYY punchh_oauth_secret=XXYYXXYYSecret
 
