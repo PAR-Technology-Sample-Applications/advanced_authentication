@@ -508,6 +508,22 @@ Online Ordering: Fetch User Balance
         ''' 
     
 
+def fetch_oo_user_balance_error_view(**params): 
+    if params and ('error' in params):
+        return f'''
+            fetch oo user balance - error: {params['error']}
+
+            {help_fetch_oo_user_balance_view()}
+        '''
+    else:
+         return f'''
+            fetch oo user balance - error: params: {params}
+
+            {help_fetch_oo_user_balance_view()}
+        '''
+
+
+
 def help_fetch_oo_user_balance_view(): 
     return '''
         Description: Fetch the user balance using the Online Ordering APIs
@@ -549,7 +565,7 @@ Mobile: Fetch User Balance
 def fetch_mobile_user_balance_error_view(**params): 
     if params and ('error' in params):
         return f'''
-            fetch mobile user balance - error: {params}
+            fetch mobile user balance - error: {params['error']}
 
             {help_fetch_mobile_user_balance_view()}
         '''

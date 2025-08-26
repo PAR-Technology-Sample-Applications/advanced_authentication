@@ -93,7 +93,6 @@ class UserDB:
             if result and len(result) ==1:
                 punchh_business_id = result[0]
             else:
-                self.conn.close()
                 return {"status": "failed", "error": f"There is no business named: {where_punchh_business_name}"}
 
             if email:
@@ -125,10 +124,8 @@ class UserDB:
                                     (code_verifier, where_name, punchh_business_id))   
 
             self.conn.commit() # TODO This might not work. Might have to do a conn.commit() after each curosor.execute()
-            self.conn.close()
             return {"status": "success", "result": f"User {where_name}, on business: {where_punchh_business_name} updated successfully"}
         except sqlite3.Error as e:
-            self.conn.close()
             return {"status": "failed", "error": str(e)}
 
     def get_advanced_authentication_data(self, where_name=None, where_punchh_business_name=None) :
@@ -142,7 +139,6 @@ class UserDB:
                                     WHERE users.name = ? and pb.name = ?
                                 """, (where_name, where_punchh_business_name))
             result = self.cursor.fetchone()
-            self.conn.close()
             #print(f"get_advanced_authentication_data(): {result.keys()}")
 
             if result:
@@ -150,7 +146,6 @@ class UserDB:
             else:
                 return {"status": "failed", "error": "user not found"}
         except sqlite3.Error as e:
-            self.conn.close()
             return {"status": "failed", "error": str(e)}       
 
 
