@@ -40,9 +40,7 @@ def help_create_user_view() -> str:
                 punchh_business_name - This is the name of the Punchh business in which the
                                        user is created. 
                 email - This is the working email address of a user, and it must be unique 
-                        within a Punchh business. At least one of email or phone are mandatory.
-                password - This is the password for the email address of a user. A password must
-                           exist if the email exists.     
+                        within a Punchh business. At least one of email or phone are mandatory.   
                 phone_ext - This is the phone extension for the user for international dialing. 
                             (It is +1 for North America and +91 for India)
                 phone - This is the working phone number of a user. It must be unique within 
@@ -170,10 +168,7 @@ def show_user_view(**params) -> str:
         print(result)
 
 
-#"""SELECT users.id, users.name, pb.name, users.device_id, users.email, users.password, users.phone, users.access_token, users.refresh_token 
-#                                  FROM users INNER JOIN punchh_businesses AS pb ON users.punchh_business_id=pb.id
-#                                 WHERE users.name = ? 
-#"""
+
 
 def show_user_error_view(**params) -> str: 
 
@@ -235,7 +230,6 @@ def help_update_user_view(**params) -> str:
 
             OPTIONAL
                 email - This is the email of the user
-                password - This is the (email) password of the user
                 phone_ext - This is the phone extension for the user for international dialing. 
                             (It is +1 for North America and +91 for India)
                 phone = This is the phone number of the user

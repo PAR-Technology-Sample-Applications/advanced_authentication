@@ -44,3 +44,14 @@ docker run -it -v /Users/jgodse/code/repositories/devrel_advanced_auth_sample_ap
 ```
 
 Once you are in the program, you are presented with a prompt. Type "help" to get a list of commands and further instructions. 
+
+```
+help
+```
+
+To get help for any command you can type `help <command>`. For example:
+```
+help create user
+```
+
+These commands will detail how to use the commands. 
