@@ -24,7 +24,7 @@ how to use them.
 9. DBFILE:                   /app/python/db/data/aa_tool.db
 
 The REPOSITORY_ROOT is the full path to the root of the code repository. 
-The DBFILE is the SQlite database file, which is stored as /app/python/db/data/aa_tool.db in the container but can also be found at REPOSITORY_ROOT/python/db/data/aa_tool.db (whih in this example would be /Users/jgodse/code/repositories/devrel_advanced_auth_sample_app/python/db/data/aa_tool.db). You won't see this file until you run the `initialize db` command. You can use any name for the SQLite database file. Also, you can browse the SQLite database using the sqlite3.exe command line tool. 
+The DBFILE is the SQlite database file, which is stored as /app/python/db/data/aa_tool.db in the container but can also be found at REPOSITORY_ROOT/python/db/data/aa_tool.db (whih in this example would be `/Users/jgodse/code/repositories/devrel_advanced_auth_sample_app/python/db/data/aa_tool.db`). You won't see this file until you run the `initialize db` command. You can use any name for the SQLite database file. Also, you can browse the SQLite database using the sqlite3.exe command line tool. 
 
 
 In addition, you'll need a working mobile phone with text messaging, and a working email address. These are required
@@ -34,12 +34,11 @@ to acquire the one-time-password (OTP) token.
 2. PHONE:      6135551234
 3. PHONE_EXT:  +1
 4. EMAIL:      john.doe@my-example.com
-5. 
 
 Once you have this information, you will need to know the full path of the code repository on your local machine (REPOSITORY_ROOT above). For example
 this location could be:
 
-/Users/jgodse/code/repositories/devrel_advanced_auth_sample_app
+`/Users/jgodse/code/repositories/devrel_advanced_auth_sample_app`
 
 
 A tool to illustrate the use of Advanced Authentication to authenticate users for Punchh Mobile and Online Ordering APIs
@@ -75,7 +74,12 @@ docker run -it --rm  -v /Users/jgodse/code/repositories/devrel_advanced_auth_sam
 
 ```
 
-Once you are in the application you'll need to setup a Punchh business. (The example values from the information at the top of this page are plugged in)
+Once you are in the application, you'll need to initialize the database file if it hasn't yet been initialized. 
+```
+initialize db
+```
+
+Then you'll need to setup a Punchh business. (The example values from the information at the top of this page are plugged in)
 
 ```
 create punchh business name=Biz1 dashboard_url=https://dashboard_url.example.com mobile_punchh_url=https://mobile_punchh_url.example.com oo_punchh_url=https://oo_punchh_url.example.com par_identity_service_url=https://id.example.com punchh_oauth_client_id=xxxxxxxxx_clientid_xxxxxxxxxxx punchh_oauth_secret=xxxxxxxxx_secret___xxxxxxxxxxx 
@@ -120,7 +124,7 @@ verify email otp to login where_name=JohnDoe where_punchh_business_name=Biz1 otp
 
 ```
 
-At this point the user JohnDoe is logged in. You can run any of the following commands to test the APIs:
+At this point the user JohnDoe is logged in. You can run any of the following commands to test the APIs. (The first one tests the Online Ordering API, while the second one tests the Mobile API):
 ```
 fetch oo user balance where_name=JohnDoe where_punchh_business_name=Biz1
 fetch mobile user balance where_name=JohnDoe where_punchh_business_name=Biz1
@@ -129,7 +133,7 @@ fetch mobile user balance where_name=JohnDoe where_punchh_business_name=Biz1
 You can wait 2 hours for the tokens to expire and try to run the commands above again, and they will fail. But fail or not, you can refresh the tokens by running:
 ```
 show user where_name=JohnDoe where_punchh_business_name=Biz1
-refresh token where_name=Jay5 where_punchh_business_name=Biz1
+refresh token where_name=JohnDoe where_punchh_business_name=Biz1
 show user where_name=JohnDoe where_punchh_business_name=Biz1
 ```
 
@@ -171,7 +175,7 @@ fetch mobile user balance where_name=JohnDoe where_punchh_business_name=Biz1
 You can wait 2 hours for the tokens to expire and try to run the commands above again, and they will fail. But fail or not, you can refresh the tokens by running:
 ```
 show user where_name=JohnDoe where_punchh_business_name=Biz1
-refresh token where_name=Jay5 where_punchh_business_name=Biz1
+refresh token where_name=JohnDoe where_punchh_business_name=Biz1
 show user where_name=JohnDoe where_punchh_business_name=Biz1
 ```
 
@@ -183,5 +187,6 @@ fetch oo user balance where_name=JohnDoe where_punchh_business_name=Biz1
 fetch mobile user balance where_name=JohnDoe where_punchh_business_name=Biz1
 ```
 
-
+# Future Work
+Once you can login using Advanced Authentication (email or phone), you can call any Punchh Mobile or Online Ordering API to do various things. This sample application doesn't do that, but if you explore the code and the API reference documents, you can learn to code any Punchh Mobile or Online Ordering API call. 
 
