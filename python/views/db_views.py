@@ -17,19 +17,19 @@ def initialize_db_error_view(**params) -> str:
 
 
 def initialize_db_view(**params) -> str:
-    if ('status' in params) and ('from_seed_file' in params):
-        if params['status'] == "Failed" and params['error_message']:
+    if ('status' in params) :
+        if params['status'] == "failed" and params['error']:
             return f'''
-                initialize db from_seed_file={params['from_seed_file']}  failed.
+                initialize db failed.
 
                 Error: 
-                {params['error_message']}
+                {params['error']}
 
             '''
         
-        if params['status'] == "Success" and ('message' in params):
+        if params['status'] == "success" and ('message' in params):
             return f'''
-                Database successfully initialized with {params['from_seed_file']} as a seed file.
+                initialize db: 
 
                 {params['message']}
 
@@ -79,20 +79,13 @@ def save_db_error_view(**params) -> str:
 
 def help_initialize_db_view() -> str:
     return '''
-        Description: Initialize the database from a seed file. Under the covers, this command reads
-                     the data from a seed file comprising SQL statements from a '.dump' command.
-                     This command checks that the schema of the data is of the correct version,
+        Description: Initialize the database schema. Under the covers, it reads the schema migrations 
+                     from the files in /app/db/migrations and runs them in the SQLite database
                      
 
-        Syntax: save db from_seed_file=<seed_file>
+        Syntax: initialize db
 
-        Parameters: 
-            MANDATORY
-                - from_seed_file - This is the name of the seed file. The file must comprise a set of
-                                 SQL statements to load to a database. If you want this file to be
-                                 accessible, it must be put to a directory that is volume-mounted
-                                 to the container and is therefore accessible outside and inside 
-                                 the container. 
+        Parameters: none
                 
         Output:  TODO
             

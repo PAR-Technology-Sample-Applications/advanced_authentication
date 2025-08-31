@@ -1,4 +1,4 @@
-import sqlite3
+import os
 from views import db_views
 from models import db_model
 
@@ -24,19 +24,15 @@ def help_save_db_handler():
 
 
 def initialize_db_handler(params):
-    if (isinstance(params, list)) and (len(params) == 1) and (params[0][0]=='from_seed_file') : 
+    try:
         db_file_name = os.environ['DBFILE']
         db = db_model.DatabaseDB(db_file_name)
 
-        result = db.initialize_db(from_seed_file=params[0][1])
+        result = db.initialize_db()
 
-
-        print(db_views.initialize_db_view(status="success", 
-                                            from_seed_file=params[0][1], 
-                                            message=result['message']) 
-             )
-    else:
-        print(db_views.initialize_db_error_view(error="Incorrect CLI parameters"))    
+        print(db_views.initialize_db_view(status="success", message=result['message']) )
+    except Exception as e :
+        print(db_views.initialize_db_error_view(error=f"database error: {e}"))    
 
 
 def help_initialize_db_handler():

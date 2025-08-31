@@ -21,8 +21,10 @@ how to use them.
 6. PUNCHH_OAUTH_CLIENT_ID:   xxxxxxxxx_clientid_xxxxxxxxxxx
 7. PUNCHH_OAUTH_SECRET:      xxxxxxxxx_secret___xxxxxxxxxxx
 8. REPOSITORY_ROOT:          /Users/jgodse/code/repositories/devrel_advanced_auth_sample_app
+9. DBFILE:                   /app/python/db/data/aa_tool.db
 
 The REPOSITORY_ROOT is the full path to the root of the code repository. 
+The DBFILE is the SQlite database file, which is stored as /app/python/db/data/aa_tool.db in the container but can also be found at REPOSITORY_ROOT/python/db/data/aa_tool.db (whih in this example would be /Users/jgodse/code/repositories/devrel_advanced_auth_sample_app/python/db/data/aa_tool.db). You won't see this file until you run the `initialize db` command. You can use any name for the SQLite database file. Also, you can browse the SQLite database using the sqlite3.exe command line tool. 
 
 
 In addition, you'll need a working mobile phone with text messaging, and a working email address. These are required
@@ -34,10 +36,10 @@ to acquire the one-time-password (OTP) token.
 4. EMAIL:      john.doe@my-example.com
 5. 
 
-Once you have this information, you will need to know the full path of the code repository on your local machine. For example
+Once you have this information, you will need to know the full path of the code repository on your local machine (REPOSITORY_ROOT above). For example
 this location could be:
 
-/
+/Users/jgodse/code/repositories/devrel_advanced_auth_sample_app
 
 
 A tool to illustrate the use of Advanced Authentication to authenticate users for Punchh Mobile and Online Ordering APIs

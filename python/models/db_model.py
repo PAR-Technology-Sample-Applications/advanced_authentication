@@ -6,10 +6,12 @@ class DatabaseDB:
         self.conn = sqlite3.connect(db_file_name)
         self.cursor = self.conn.cursor()
 
-    def initialize_db(self, from_seed_file=None):
+    def initialize_db(self):
         try:
             migrations_dir = '/app/python/db/migrations'
             migration_files = sorted([os.path.join(migrations_dir, f) for f in os.listdir('/app/python/db/migrations')])
+
+            migration_successes = []
 
             for migration_file_name in migration_files:
                 # Read the SQL file
@@ -23,17 +25,15 @@ class DatabaseDB:
                 self.conn.commit()
             
                 # Update the latest_migration of the version_data table.
-                self.cursor.execute('UPDATE version_data SET latest_migration = ? ', (migration_file,))
+                self.cursor.execute("UPDATE version_data SET latest_migration = ? ", (migration_file_name,))
                 self.conn.commit()
-                print(f"The migration {migration_file} has been imported")
-
-            with open(from_seed_file, 'r') as seed_file:
-                sql_script = seed_file.read()
+                migration_successes.append(migration_file_name)
 
             self.conn.close()
-            return {"status": "success", "result": "Stack updated successfully"}
+            filenames = ",".join(migration_successes)
+            return {"status": "success", "message": f"Database updated successfully. The files {filenames} were imported into the database schema."}
         except Exception as e:
-            return {"status": "failed", "error_message": str(e)}
+            return {"status": "failed", "error": str(e)}
 
 
     def save_db(self, to_seed_file):
