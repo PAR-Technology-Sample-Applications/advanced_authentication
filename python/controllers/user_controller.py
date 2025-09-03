@@ -2,7 +2,7 @@ import os
 import random
 from views  import user_views
 from models import user_model
-from lib import pkce_utils
+from utilities import pkce_utils
 from api import advanced_authentication
 from api import online_ordering
 from api import mobile
