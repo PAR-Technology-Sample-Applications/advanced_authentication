@@ -1,10 +1,6 @@
-
-#import os
-#import hmac
-#import hashlib
 import json
 import requests
-#import random
+
 
 def get_email_otp(identity_service_url:str, device_id:str, punchh_oauth_client_id:str, 
                   email:str, code_challenge:str  ) -> requests.models.Response:

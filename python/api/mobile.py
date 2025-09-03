@@ -1,6 +1,6 @@
 import json
 import requests
-from lib import punchh_utils
+from utilities import punchh_utils
 
 def fetch_mobile_user_balance(base_url:str , punchh_oauth_client_id: str, punchh_oauth_secret: str, 
                           mobile_user_id_token: str, mobile_user_access_token: str ) -> requests.models.Response:
