@@ -162,7 +162,7 @@ Then run the following command to validate the token:
 Then run the following command to validate the token:
 
 ```
-verify email otp to login where_name=JohnDoe where_punchh_business_name=Biz1 otp_token=789188
+verify phone otp to login where_name=JohnDoe where_punchh_business_name=Biz1 otp_token=789188
 
 ```
 
