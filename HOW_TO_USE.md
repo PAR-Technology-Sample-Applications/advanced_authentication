@@ -62,7 +62,7 @@ Then run the following two commands. The first one builds the container and the 
 
 Run one of the following commands to build the Docker image. 
 ```
-docker build -t punchh/devrel_advanced_auth_sample_app -f Dockerfile .
+docker build -t advance_authentication_sample_app -f Dockerfile .
 
 
 ```
@@ -70,7 +70,9 @@ docker build -t punchh/devrel_advanced_auth_sample_app -f Dockerfile .
 Then run the following command to run the program. (The example values for the root directory are plugged in)
 
 ```
-docker run -it --rm  -v /Users/jgodse/code/repositories/devrel_advanced_auth_sample_app:/app -e DBFILE=/app/python/db/data/aa_tool.db punchh/devrel_advanced_auth_sample_app /usr/local/bin/python /app/python/cli.py
+
+cd ~/code/advance_auth_sample_app
+docker run -it --rm -v $(pwd):/app -e DBFILE=/app/python/db/data/aa_tool.db advance_authentication_sample_app /usr/local/bin/python /app/python/cli.py
 
 ```
 
