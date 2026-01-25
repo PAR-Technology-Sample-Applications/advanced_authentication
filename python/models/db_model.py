@@ -1,9 +1,14 @@
 import sqlite3
 import os
+#from pathlib import Path
 
 class DatabaseDB:
     def __init__(self, db_file_name):
-        self.conn = sqlite3.connect(db_file_name)
+        # create directories for the database file if they do not exist
+        db_file_path = db_file_name
+        os.makedirs(os.path.dirname(db_file_name), exist_ok=True)
+
+        self.conn = sqlite3.connect(db_file_path)
         self.cursor = self.conn.cursor()
 
     def initialize_db(self):

@@ -3,14 +3,20 @@ A tool to illustrate the use of Advanced Authentication to authenticate users fo
 
 # How to Run the Advanced Authentication Sample Application
 
-As a prerequisite, Docker must be installed on your computer. 
+As a prerequisite, Docker must be installed on your computer. `git` must also be installed and configured on your computer. 
 
-After downloading the program files and decompressing them into the folder structure, go to the top of that file tree. e.g.  `~/code/devrel_advanced_auth_sample_app` do the following:
-
-
+Now clone the repository into a folder under your home directory code folder `~/code`:
 
 ```
-cd ~/code/devrel_advanced_auth_sample_app
+cd ~/code
+git clone git@github.com:PAR-Technology-Sample-Applications/advance_authentication.git
+
+```
+
+After downloading the program files and decompressing them into the folder structure, go to the top of that file tree. e.g.  `~/code/dadvance_authentication` do the following:
+
+```
+cd ~/code/advanced_authentication
 
 ```
 
@@ -19,7 +25,7 @@ Then run the following two commands. The first one builds the container and the 
 
 Run one of the following commands to build the Docker image. 
 ```
-docker build -t punchh/devrel_advanced_auth_sample_app -f Dockerfile .
+docker build -t advance_authentication_sample_app -f Dockerfile .
 
 
 ```
@@ -27,7 +33,7 @@ docker build -t punchh/devrel_advanced_auth_sample_app -f Dockerfile .
 Then run the following command to run the program. Be sure to read the output of the program. 
 
 ```
-docker run -it --rm  -v /Users/jgodse/code/repositories/devrel_advanced_auth_sample_app:/app -e DBFILE=/app/python/db/data/aa_tool.db punchh/devrel_advanced_auth_sample_app 
+docker run -it --rm  -v $(pwd)$:/app -e DBFILE=/app/python/db/data/aa_tool.db advance_authentication_sample_app 
 
 ```
 
@@ -37,7 +43,7 @@ within the container. You can edit the file in an IDE while you run the changes 
 having to rebuild it. 
 
 ```
-docker run -it -v /Users/jgodse/code/repositories/devrel_advanced_auth_sample_app:/app --rm  -e DBFILE=/app/python/db/data/aa_tool.db punchh/devrel_advanced_auth_sample_app /bin/bash
+docker run -it -v $(pwd):/app --rm  -e DBFILE=/app/python/db/data/aa_tool.db advance_authentication_sample_app /bin/bash
 
 # python app/python/cli.py
 

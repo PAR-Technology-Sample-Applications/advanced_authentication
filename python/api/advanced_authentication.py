@@ -20,7 +20,9 @@ def get_email_otp(identity_service_url:str, device_id:str, punchh_oauth_client_i
 	                        "client": punchh_oauth_client_id,
                             "validation_method": "otp", 
                             "email": email,
-                            "code_challenge": code_challenge
+                            "code_challenge": code_challenge,
+                            "terms_and_conditions": True,
+                            "privacy_policy": True
                           }
 
     get_email_otp_body_string = json.dumps(get_email_otp_body, indent=4)
@@ -66,7 +68,9 @@ def verify_email_otp(identity_service_url:str, device_id:str, punchh_oauth_clien
 	                          "client": punchh_oauth_client_id,
                               "email": email,
                               "token": otp_token,
-                              "code_verifier": code_verifier
+                              "code_verifier": code_verifier,
+                              "terms_and_conditions": True,
+                              "privacy_policy": True
                             }
 
     verify_email_otp_body_string = json.dumps(verify_email_otp_body, indent=4)
@@ -114,7 +118,10 @@ def get_phone_otp(identity_service_url:str, device_id:str, punchh_oauth_client_i
                             "validation_method": "otp", 
                             "phone_ext": phone_ext,
                             "phone_number": phone,
-                            "code_challenge": code_challenge
+                            "code_challenge": code_challenge,
+                            "terms_and_conditions": True,
+                            "privacy_policy": True
+
                           }
 
     get_phone_otp_body_string = json.dumps(get_phone_otp_body, indent=4)
@@ -161,7 +168,9 @@ def verify_phone_otp(identity_service_url:str, device_id:str, punchh_oauth_clien
                               "phone_ext": phone_ext,
                               "phone_number": phone, 
                               "token": otp_token,
-                              "code_verifier": code_verifier
+                              "code_verifier": code_verifier,
+                              "terms_and_conditions": True,
+                              "privacy_policy": True
                             }
 
     verify_email_otp_body_string = json.dumps(verify_phone_otp_body, indent=4)

@@ -47,13 +47,13 @@ A tool to illustrate the use of Advanced Authentication to authenticate users fo
 
 As a prerequisite, Docker must be installed on your computer. 
 
-After downloading the program files and decompressing them into the folder structure, go to the top of that file tree. e.g.  `REPOSITORY_ROOT` (or  `/Users/jgodse/code/repositories/devrel_advanced_auth_sample_app` in my contrived answer
+After cloning the repository, go to the top of that file tree. e.g.  `REPOSITORY_ROOT` (or  `/Users/jgodse/code/repositories/advanced_auth_sample_app` in my contrived answer
 
 
 ## Initialization and Setup
 
 ```
-cd  /Users/jgodse/code/repositories/devrel_advanced_auth_sample_app
+cd  /Users/jgodse/code/repositories/advanced_auth_sample_app
 
 ```
 
