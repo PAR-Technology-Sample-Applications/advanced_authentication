@@ -189,6 +189,8 @@ fetch oo user balance where_name=JohnDoe where_punchh_business_name=Biz1
 fetch mobile user balance where_name=JohnDoe where_punchh_business_name=Biz1
 ```
 
+There is a script called `initial_success_script_template.txt` at the top of this repository. Copy this file elsewhere and then you can fill in business and user information, including keys and secrets, and then run the commands in the script.
+
 # Future Work
 Once you can login using Advanced Authentication (email or phone), you can call any Punchh Mobile or Online Ordering API to do various things. This sample application doesn't do that, but if you explore the code and the API reference documents, you can learn to code any Punchh Mobile or Online Ordering API call. 
 

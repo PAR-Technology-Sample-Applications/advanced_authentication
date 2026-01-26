@@ -1,0 +1,58 @@
+# initial_success_script_template.txt
+
+
+# Once you have your URLs and OAuth keys from your PAR/Punchh representative, fill them in here. 
+# You'll need multiple such statements if you connect this application to multiple Punchh businesses.
+# e.g. QA and Production
+
+create punchh business name=NAME_OF_BUSINESS_1 dashboard_url=https://dashboard.url.from.punchh.rep mobile_punchh_url=https://mobile.api.url.from.punchh.rep oo_punchh_url=https://online.ordering.url.from.punchh.rep  par_identity_service_url=https://identity.api.url.from.punchh.rep punchh_oauth_client_id=xxx___from_punchh_rep__xxxx punchh_oauth_secret=yyy___from_punchh_rep__yyyy
+
+
+# Once you gather a list of user data (name, phone extension, phone number, punchh business name, email ) 
+# create the users with statements like this. The punchh_business_name must have been previously created. 
+
+create user name=UserName11 punchh_business_name=NAME_OF_BUSINESS_1 email=username11+1@example.com phone_ext="+1" phone=PHONE_NUMBER_11
+
+
+# You can run a success path with the following commands. The Punchh business name and user name 
+# are the ones provisioned above. 
+
+
+# You can run the signup/login using email to get the OTP
+get email otp to login where_name=UserName11 where_punchh_business_name=NAME_OF_BUSINESS_1
+
+# Go to your phone at PHONE_NUMBER_11 and wait for a SMS message with the OTP (OTP_FROM_PHONE)
+
+verify email otp to login where_name=UserName11 where_punchh_business_name=NAME_OF_BUSINESS_1 otp_token=OTP_FROM_PHONE
+
+
+# ... or you can do signup/login using the phone to get the OTP
+get phone otp to login where_name=UserName11 where_punchh_business_name=NAME_OF_BUSINESS_1
+
+# Go to your email at username11+1@example.com and wait for an email message with the OTP (OTP_FROM_EMAIL)
+
+
+verify phone otp to login where_name=UserName11 where_punchh_business_name=NAME_OF_BUSINESS_1 otp_token=OTP_FROM_EMAIL
+
+# Once that user is authenticated, you can show the user information. This command will show the access token. 
+show user where_name=UserName11 where_punchh_business_name=NAME_OF_BUSINESS_1
+
+# Now you can call other APIs. 
+fetch oo user balance where_name=UserName11 where_punchh_business_name=NAME_OF_BUSINESS_1
+fetch mobile user balance where_name=UserName11 where_punchh_business_name=NAME_OF_BUSINESS_1
+
+# You can get new tokens if the access token has expired. The show user command is run before and 
+# after to see the differences in the tokens.
+
+show user where_name=UserName11 where_punchh_business_name=NAME_OF_BUSINESS_1
+refresh token where_name=UserName11 where_punchh_business_name=NAME_OF_BUSINESS_1
+show user where_name=UserName11 where_punchh_business_name=NAME_OF_BUSINESS_1
+
+
+# Now that the new tokens have been saved, commands can be run with new tokens
+# (which are saved in the user profile shown in the show user command)
+
+fetch oo user balance where_name=UserName11 where_punchh_business_name=NAME_OF_BUSINESS_1
+fetch mobile user balance where_name=UserName11 where_punchh_business_name=NAME_OF_BUSINESS_1
+
+
