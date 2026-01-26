@@ -1,4 +1,8 @@
-
+# db_views.py
+# Copyright © 2026, PAR Technology Incorporated
+# This application is distributable under the terms of O'Saasy License.
+# See LICENSE.txt at the top of the repository or the license template at
+# http://www.osaasy.dev
 
 def initialize_db_error_view(**params) -> str: 
     if params and ('error' in params):

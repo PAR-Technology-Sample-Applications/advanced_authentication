@@ -1,3 +1,8 @@
+-- 0001_punchh_business_and_users.sql
+-- Copyright © 2026, PAR Technology Incorporated
+-- This application is distributable under the terms of O'Saasy License.
+-- See LICENSE.txt at the top of the repository or the license template at
+-- http://www.osaasy.dev
 -- THIS IS FOR THE version_data TABLE
 --    Step 1: Create the version_data table with one attribute
 CREATE TABLE IF NOT EXISTS version_data (

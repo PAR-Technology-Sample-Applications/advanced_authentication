@@ -1,3 +1,9 @@
+# punchh_business_model.py
+# Copyright © 2026, PAR Technology Incorporated
+# This application is distributable under the terms of O'Saasy License.
+# See LICENSE.txt at the top of the repository or the license template at
+# http://www.osaasy.dev
+
 import sqlite3
 
 class PunchhBusinessDB:
