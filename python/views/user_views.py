@@ -337,7 +337,19 @@ def verify_email_otp_to_login_error_view(**params) -> str:
         return f'''
             verify email otp to login - error: {params['error']}
 
-            {help_get_email_otp_to_login_view()}
+            {help_verify_email_otp_to_login_view()}
+        '''
+    else:
+        return f'''
+            get_email_otp_to_login_error_view(): {params} '
+        ''' 
+    
+def refresh_token_error_view(**params) -> str: 
+    if params and ('error' in params):
+        return f'''
+            refresh token - error: {params['error']}
+
+            {help_refresh_token_view()}
         '''
     else:
         return f'''

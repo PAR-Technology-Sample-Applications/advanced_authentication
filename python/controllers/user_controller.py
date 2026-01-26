@@ -356,7 +356,7 @@ def refresh_token_handler(params):
         else:
             print(user_views.get_phone_otp_to_login_error_view(error=aa_data_result['error']))
     else: 
-        print(user_views.get_phone_otp_to_login_error_view(error="Incorrect CLI parameters"))
+        print(user_views.refresh_token_error_view(error="Incorrect CLI parameters"))
 
 
 
