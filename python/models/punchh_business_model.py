@@ -64,61 +64,58 @@ class PunchhBusinessDB:
     def update_punchh_business(self, where_name=None, dashboard_url=None, mobile_punchh_url=None, oo_punchh_url=None,
                                par_identity_service_url=None, punchh_oauth_client_id=None, punchh_oauth_secret=None ):
         
-        #print(f"DEBUG: update_punchh_business: upon entry dashboard_url: {dashboard_url}, where_name: {where_name}")
-
         try:
             if dashboard_url:
-                self.cursor.execute('UPDATE punchh_businesses SET dashboard_url = ? WHERE name = ?', 
-                                    (dashboard_url, where_name))
-                
-                update_result = self.cursor.fetchall()
-                if len(update_result) == 0:
-                    raise Exception(f"database error: no such Punchh business named {where_name}")
+                self.cursor.execute("UPDATE punchh_businesses SET dashboard_url = ? WHERE name = ?", (dashboard_url, where_name))
+                self.conn.commit()
+
+                if self.cursor.rowcount == 0:
+                    raise Exception(f"database error: no such Punchh business named {where_name}. Cannot update dashboard_url")
                 
             if mobile_punchh_url:
                 self.cursor.execute('UPDATE punchh_businesses SET mobile_punchh_url = ? WHERE name = ?', 
                                     (mobile_punchh_url, where_name))
-                update_result = self.cursor.fetchall()
-                if len(update_result) == 0:
+                self.conn.commit()
+
+                if self.cursor.rowcount == 0:
                     raise Exception(f"database error: no such Punchh business named {where_name}")
                 
             if oo_punchh_url:
                 self.cursor.execute('UPDATE punchh_businesses SET oo_punchh_url = ? WHERE name = ?', 
                                     (oo_punchh_url, where_name))
-                update_result = self.cursor.fetchall()
+                self.conn.commit()
 
-                if len(update_result) == 0:
-                    raise Exception(f"database error: no such Punchh business named {where_name}")
+                if self.cursor.rowcount == 0:
+                    raise Exception(f"database error: no such Punchh business named {where_name}. Cannot update oo_punchh_url")
                 
             if par_identity_service_url:
                 self.cursor.execute('UPDATE punchh_businesses SET par_identity_service_url = ? WHERE name = ?', 
                                     (par_identity_service_url, where_name))
-                update_result = self.cursor.fetchall()
+                self.conn.commit()
 
-                if len(update_result) == 0:
-                    raise Exception(f"database error: no such Punchh business named {where_name}")
+                if self.cursor.rowcount == 0:
+                    raise Exception(f"database error: no such Punchh business named {where_name}. Cannot update par_identity_service_url")
                                 
             if punchh_oauth_client_id:
                 self.cursor.execute('UPDATE punchh_businesses SET punchh_oauth_client_id = ? WHERE name = ?', 
                                     (punchh_oauth_client_id, where_name))
-                update_result = self.cursor.fetchall()
+                self.conn.commit()
 
-                if len(update_result) == 0:
-                    raise Exception(f"database error: no such Punchh business named {where_name}")
+                if self.cursor.rowcount == 0:
+                    raise Exception(f"database error: no such Punchh business named {where_name}. Cannot update punchh_oauth_client_id")
                 
             if punchh_oauth_secret:
                 self.cursor.execute('UPDATE punchh_businesses SET punchh_oauth_secret = ? WHERE name = ?', 
                                     (punchh_oauth_secret, where_name))      
-                update_result = self.cursor.fetchall()
+                self.conn.commit()
 
-                if len(update_result) == 0:
+                if self.cursor.rowcount == 0:
                     raise Exception(f"database error: no such Punchh business named {where_name}")          
             
-            self.conn.commit() # TODO This might not work. Might have to do a conn.commit() after each curosor.execute()
             self.conn.close()
             return {"status": "success", "result": f"punchh_business {where_name} updated successfully"}
         except Exception as e:     #sqlite3.Error as e:
-            #print(f"DEBUG: update_punchh_business: except handler: {e}")
+            print(f"DEBUG: update_punchh_business: except handler: {e}")
             self.conn.close()
             return {"status": "failed", "error": str(e)}
 

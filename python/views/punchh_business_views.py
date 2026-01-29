@@ -228,9 +228,7 @@ def update_punchh_business_view(**params) -> str:
         if params['result']['status'] == "success" :
             return f'''
                 Punchh business successfully updated 
-                {params}
-
-            '''            
+            '''
 
     else:
         return f'''
