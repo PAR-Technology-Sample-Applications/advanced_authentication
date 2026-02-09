@@ -27,16 +27,16 @@ class PunchhBusinessDB:
             return {"status": "failed", "error": str(e)}
 
 
-    def list_punchh_business(self, query=None):
+    def list_punchh_business(self, where_name_like=None):
         try:
-            if query is None:
+            if where_name_like is None:
                 self.cursor.execute('SELECT id, name, dashboard_url FROM punchh_businesses')
                 result = self.cursor.fetchall()
                 self.conn.close()
                 return {"status": "success", "result": result, "message": f"There are {len(result)} rows"}
             else:
                 dbquery="SELECT id, name, dashboard_url FROM punchh_businesses WHERE name like ?"
-                query_parameter = f"%{query}%"
+                query_parameter = f"%{where_name_like}%"
                 self.cursor.execute(dbquery, (query_parameter,))
                 result = self.cursor.fetchall()
                 self.conn.close()

@@ -54,7 +54,7 @@ def list_users_handler(params):
         db_file_name = os.environ['DBFILE']
         db = user_model.UserDB(db_file_name)
         if (len(params) == 1) and (params[0][0] == 'query') :
-            result = db.list_users(query=params[0][1])
+            result = db.list_users(where_name_like=params[0][1])
         else:
             result = db.list_users()
 

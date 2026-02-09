@@ -18,7 +18,7 @@ def create_punchh_business_handler(params):
             params_dict = dict(params)
             params_keys = params_dict.keys()
                 
-            name = params_dict['name'] if "name" in params_dict.keys() else None
+            name                     = params_dict['name'] if "name" in params_dict.keys() else None
             dashboard_url            = params_dict['dashboard_url'] if "dashboard_url" in params_keys else None
             mobile_punchh_url        = params_dict['mobile_punchh_url'] if "mobile_punchh_url" in params_keys else None
             oo_punchh_url            = params_dict['oo_punchh_url'] if "oo_punchh_url" in params_keys else None
@@ -62,7 +62,7 @@ def list_punchh_businesses_handler(params):
     if (isinstance(params, list)) : 
         punchh_business_db = punchh_business_model.PunchhBusinessDB(db_file_name)
         if (len(params) == 1) and (params[0][0] == 'query') :
-            result = punchh_business_db.list_punchh_business(query=params[0][1])
+            result = punchh_business_db.list_punchh_business(where_name_like=params[0][1])
         else:
             result = punchh_business_db.list_punchh_business()
 

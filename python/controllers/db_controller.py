@@ -15,7 +15,7 @@ def save_db_handler(params):
         result = db.save_db(to_seed_file=params[0][1])
 
         if 'status' in result and result['status'] == "success":
-            print(db_views.initialize_db_view(status="success", 
+            print(db_views.save_db_view(status="success", 
                                           to_seed_file=params[0][1], 
                                           message=result['message']) 
              )

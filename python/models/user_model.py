@@ -33,9 +33,9 @@ class UserDB:
             self.conn.close()
             return {"status": "failed", "error": str(e)}
 
-    def list_users(self, query=None):
+    def list_users(self, where_name_like=None):
         try:
-            if query is None:
+            if where_name_like is None:
                 self.cursor.execute("""SELECT users.id, users.name, pb.name, users.email, users.phone
                                         FROM users 
                                             INNER JOIN punchh_businesses AS pb
@@ -52,7 +52,7 @@ class UserDB:
                                         ON users.punchh_business_id=pb.id
                                 WHERE users.name LIKE ? OR users.email LIKE ? OR users.phone LIKE ?
                                     """
-                query_parameter = f"%{query}%"
+                query_parameter = f"%{where_name_like}%"
                 self.cursor.execute(dbquery, (query_parameter, query_parameter, query_parameter))
                 result = self.cursor.fetchall()
                 self.conn.close()
