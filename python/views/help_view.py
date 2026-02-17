@@ -30,3 +30,13 @@ def help_view() -> str:
     You can type "help <command>" for more details on a command. e.g. "help create stack"
 
     '''
+
+def unclosed_quote_error_view() -> str:
+    return '''
+    ERROR: Unclosed quotation mark detected.
+    
+    Please ensure all quotation marks (both single ' and double ") are properly closed.
+        
+    Type 'help' to see all available commands.
+    
+    '''

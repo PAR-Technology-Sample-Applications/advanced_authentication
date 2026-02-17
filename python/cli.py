@@ -11,6 +11,9 @@ from controllers import user_controller
 from controllers import db_controller
 from views import help_view
 
+# Error Codes
+UNCLOSED_QUOTE_ERROR = "UNCLOSED_QUOTE_ERROR"
+
 # Command registry to map command strings to handler functions and help handlers
 command_registry = {}
 
@@ -21,7 +24,15 @@ def register_command(command_string, handler_function, help_handler_function=Non
     }
 
 def parse_command(command):
-    parts = shlex.split(command)
+    try:
+        parts = shlex.split(command)
+    except ValueError as e:
+        # Handle unclosed quotes error
+        if "No closing quotation" in str(e):
+            return UNCLOSED_QUOTE_ERROR, [], False
+        else:
+            # Re-raise other ValueError exceptions
+            raise e
 
     # Check if the command is a help command
     is_help_command = parts[0] == "help"
@@ -59,6 +70,11 @@ def parse_command(command):
 def dispatch_command(command):
     #print(f"dispatch_command({command})")
     main_command, params, is_help_command = parse_command(command)
+
+    # Handle unclosed quote error
+    if main_command == UNCLOSED_QUOTE_ERROR :
+        print(help_view.unclosed_quote_error_view())
+        return
     
     #print(f"dispatch_command: {main_command}, {params}, {is_help_command})")
     if main_command in command_registry:
