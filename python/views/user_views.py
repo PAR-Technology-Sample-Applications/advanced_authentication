@@ -516,7 +516,10 @@ def refresh_token_view(**params) -> str:
     return f"""
     Refresh Token:
         HTTP Status: {params['result']['http_status']}
-        message: {params}
+        
+        new access token:     {params['result']['response_body']['data']['access_token']}
+        new refresh token:    {params['result']['response_body']['data']['refresh_token']}
+        new tokens expire in: {params['result']['response_body']['data']['expires_in']} seconds
 
     """
 
