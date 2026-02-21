@@ -51,7 +51,6 @@ CREATE TABLE IF NOT EXISTS users (
     phone           TEXT, 
     access_token    TEXT, 
     refresh_token   TEXT, 
-    id_token        TEXT,
     code_challenge  TEXT, 
     code_verifier   TEXT,
     UNIQUE(name, punchh_business_id),

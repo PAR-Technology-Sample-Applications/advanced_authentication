@@ -210,7 +210,7 @@ def refresh_token(identity_service_url:str, device_id:str, punchh_oauth_client_i
         identity_service_url: str - This is the base URL of the Punchh identity service
         device_id: str - This is the (made up) identifier of the user's device.
         punchh_oauth_client_id: str -  This is the OAuth client ID of the business
-        refresh_token:str - This is the token required to refresh all tokens (id_token, access_token, refresh_token)
+        refresh_token:str - This is the token required to refresh all tokens (access_token, refresh_token)
     Returns: 
         requests.models.Response  - This is the class of the HTTP response returned by a requests call. 
     """      

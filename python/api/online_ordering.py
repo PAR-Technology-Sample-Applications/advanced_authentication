@@ -9,14 +9,13 @@ import requests
 from utilities import punchh_utils
 
 def fetch_oo_user_balance(base_url:str , punchh_oauth_client_id: str, punchh_oauth_secret: str, 
-                          oo_user_id_token: str, oo_user_access_token: str  ) -> requests.models.Response:
+                          oo_user_access_token: str  ) -> requests.models.Response:
     """ Calls the Online Ordering API /api/auth/users/balance to fetch the balance of the new user
 
     Arguments: 
         base_url: str - This is the base URL of the Punchh environment
         punchh_oauth_client_id: str - This is the OAuth client ID
         punchh_oauth_secret: - This is the OAuth secret
-        oo_user_id_token - This is the id token required to make this API call
         oo_user_access_token - This is the access token required to make this API call
     Returns: 
         requests.models.Response  - This is the class of the HTTP response returned by a requests call. 
@@ -35,7 +34,6 @@ def fetch_oo_user_balance(base_url:str , punchh_oauth_client_id: str, punchh_oau
     fetch_oo_user_balance_headers["Accept-Language"] = "en"
     fetch_oo_user_balance_headers["User-Agent"] = "online_ordering_user_agent"
     fetch_oo_user_balance_headers["Authorization"] = f"Bearer {oo_user_access_token}"
-    fetch_oo_user_balance_headers["id-token"] = f"{oo_user_id_token}"
     fetch_oo_user_balance_headers["x-pch-digest"] = punchh_utils.generate_SHA1_hash(fetch_oo_user_balance_url, fetch_oo_user_balance_body_string, punchh_oauth_secret )
     fetch_oo_user_balance_response = requests.request("GET",fetch_oo_user_balance_url, headers=fetch_oo_user_balance_headers, data=fetch_oo_user_balance_body_string)
     

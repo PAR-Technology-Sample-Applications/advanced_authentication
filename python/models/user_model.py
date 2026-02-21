@@ -69,7 +69,7 @@ class UserDB:
         try:
             self.cursor.execute("""
                                 SELECT users.id, users.name, pb.name, users.device_id, users.email, users.password, users.phone_ext, users.phone, 
-                                       users.access_token, users.refresh_token, users.id_token, users.code_challenge, users.code_verifier, 
+                                       users.access_token, users.refresh_token, users.code_challenge, users.code_verifier, 
                                        pb.punchh_oauth_client_id, pb.punchh_oauth_secret, pb.oo_punchh_url, pb.mobile_punchh_url 
                                     FROM users 
                                         INNER JOIN punchh_businesses AS pb ON users.punchh_business_id=pb.id
@@ -88,7 +88,7 @@ class UserDB:
 
 
     def update_user(self, where_name=None, where_punchh_business_name=None, email=None, password=None,
-                               phone_ext=None, phone=None, access_token=None, refresh_token=None, id_token=None,
+                               phone_ext=None, phone=None, access_token=None, refresh_token=None,
                                code_challenge=None, code_verifier=None):
         
 
@@ -119,9 +119,6 @@ class UserDB:
             if refresh_token:
                 update_result = self.cursor.execute('UPDATE users SET refresh_token = ? WHERE name = ? AND punchh_business_id = ?', 
                                     (refresh_token, where_name, punchh_business_id))
-            if id_token:
-                update_result = self.cursor.execute('UPDATE users SET id_token = ? WHERE name = ? AND punchh_business_id = ?', 
-                                    (id_token, where_name, punchh_business_id))
             if code_challenge:
                 update_result = self.cursor.execute('UPDATE users SET code_challenge = ? WHERE name = ? AND punchh_business_id = ?', 
                                     (code_challenge, where_name, punchh_business_id))
@@ -138,7 +135,7 @@ class UserDB:
         try:
             self.cursor.execute("""
                                 SELECT users.id, users.device_id, users.email, users.password, users.phone_ext, users.phone, 
-                                       users.code_challenge, users.code_verifier, users.refresh_token, users.access_token, users.id_token,
+                                       users.code_challenge, users.code_verifier, users.refresh_token, users.access_token,
                                        pb.par_identity_service_url, pb.punchh_oauth_client_id
                                     FROM users 
                                         INNER JOIN punchh_businesses AS pb ON users.punchh_business_id=pb.id
