@@ -179,9 +179,8 @@ def show_user_view(**params) -> str:
         phone:           {result_data[7]}
         access token:    {result_data[8]}
         refresh token:   {result_data[9]}
-        id token:        {result_data[10]}
-        code challenge:  {result_data[11]}
-        code verifier:   {result_data[12]}
+        code challenge:  {result_data[10]}
+        code verifier:   {result_data[11]}
 
     '''
 
@@ -345,7 +344,6 @@ def verify_email_otp_to_login_view(**params) -> str:
     Verify email OTP result:
         HTTP status:    {result['http_status']}
         access token:   {result['response_body']['data']['access_token']}
-        id token:       {result['response_body']['data']['id_token']}
         expires in:     {result['response_body']['data']['expires_in']} seconds
         refresh token:  {result['response_body']['data']['refresh_token']}
 
@@ -463,7 +461,6 @@ def verify_phone_otp_to_login_view(**params) -> str:
     Verify phone OTP result:
         HTTP status:    {result['http_status']}
         access token:   {result['response_body']['data']['access_token']}
-        id token:       {result['response_body']['data']['id_token']}
         expires in:     {result['response_body']['data']['expires_in']} seconds
         refresh token:  {result['response_body']['data']['refresh_token']}
 
@@ -495,7 +492,7 @@ def verify_phone_otp_to_login_error_view(**params) -> str:
 def help_refresh_token_view() -> str :
     return '''
     Description: 
-        Refresh all tokens (access_token, id_token, refresh_token). 
+        Refresh all tokens (access_token, refresh_token). 
 
     Syntax: 
         refresh token where_name=<name> where_punchh_business_name=<business_name>
@@ -519,7 +516,10 @@ def refresh_token_view(**params) -> str:
     return f"""
     Refresh Token:
         HTTP Status: {params['result']['http_status']}
-        message: {params}
+        
+        new access token:     {params['result']['response_body']['data']['access_token']}
+        new refresh token:    {params['result']['response_body']['data']['refresh_token']}
+        new tokens expire in: {params['result']['response_body']['data']['expires_in']} seconds
 
     """
 

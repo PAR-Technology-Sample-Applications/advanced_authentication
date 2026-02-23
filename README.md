@@ -33,7 +33,7 @@ docker build -t advance_authentication_sample_app -f Dockerfile .
 Then run the following command to run the program. Be sure to read the output of the program. 
 
 ```
-docker run -it --rm  -v $(pwd)$:/app -e DBFILE=/app/python/db/data/aa_tool.db advance_authentication_sample_app 
+docker run -it --rm  -v $(pwd)/python/db/data:/app/python/db/data -e DBFILE=/app/python/db/data/aa_tool.db advance_authentication_sample_app 
 
 ```
 

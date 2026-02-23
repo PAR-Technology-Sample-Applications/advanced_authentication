@@ -200,11 +200,10 @@ def verify_email_otp_to_login_handler(params):
 
             if (api_result["http_status"] == 200):
                 access_token  = api_result['response_body']['data']['access_token']
-                id_token      = api_result['response_body']['data']['id_token']
                 refresh_token = api_result['response_body']['data']['refresh_token']
 
                 user_db.update_user(where_name=where_name, where_punchh_business_name=where_punchh_business_name,
-                                    access_token=access_token, refresh_token=refresh_token, id_token=id_token
+                                    access_token=access_token, refresh_token=refresh_token
                                    )
 
 
@@ -297,11 +296,10 @@ def verify_phone_otp_to_login_handler(params):
 
             if (api_result["http_status"] == 200):
                 access_token  = api_result['response_body']['data']['access_token']
-                id_token      = api_result['response_body']['data']['id_token']
                 refresh_token = api_result['response_body']['data']['refresh_token']
 
                 user_db.update_user(where_name=where_name, where_punchh_business_name=where_punchh_business_name,
-                                    access_token=access_token, refresh_token=refresh_token, id_token=id_token
+                                    access_token=access_token, refresh_token=refresh_token
                                    )
 
 
@@ -343,15 +341,14 @@ def refresh_token_handler(params):
 
             if api_result['http_status'] == 200:
                 new_access_token = api_result['response_body']['data']['access_token']
-                new_id_token = api_result['response_body']['data']['id_token']
                 new_refresh_token = api_result['response_body']['data']['refresh_token']
 
                 result = user_db.update_user(where_name=where_name, where_punchh_business_name=where_punchh_business_name,
-                                    access_token=new_access_token, refresh_token=new_refresh_token, id_token=new_id_token )
+                                    access_token=new_access_token, refresh_token=new_refresh_token )
 
                 """
                 update_user(self, where_name=None, where_punchh_business_name=None, email=None, password=None,
-                               phone_ext=None, phone=None, access_token=None, refresh_token=None, id_token=None,
+                               phone_ext=None, phone=None, access_token=None, refresh_token=None, 
                                code_challenge=None, code_verifier=None):
                 """   
 
@@ -388,14 +385,13 @@ def fetch_oo_user_balance_handler(params):
                 if user_data_result['status'] == 'success':
 
                     access_token = user_data_result['result']['access_token']
-                    id_token =  user_data_result['result']['id_token']
                     oo_punchh_url =  user_data_result['result']['oo_punchh_url']
                     punchh_oauth_client_id =  user_data_result['result']['punchh_oauth_client_id']
                     punchh_oauth_secret =  user_data_result['result']['punchh_oauth_secret']
 
                     api_result = online_ordering.fetch_oo_user_balance(base_url=oo_punchh_url, punchh_oauth_client_id=punchh_oauth_client_id,
                                                                     punchh_oauth_secret=punchh_oauth_secret,
-                                                                    oo_user_id_token=id_token, oo_user_access_token=access_token)
+                                                                    oo_user_access_token=access_token)
 
                     print(user_views.fetch_oo_user_balance_view(result=api_result))
                     return
@@ -433,14 +429,13 @@ def fetch_mobile_user_balance_handler(params):
             if user_data_result['status'] == 'success':
 
                 access_token = user_data_result['result']['access_token']
-                id_token =  user_data_result['result']['id_token']
                 mobile_punchh_url =  user_data_result['result']['mobile_punchh_url']
                 punchh_oauth_client_id =  user_data_result['result']['punchh_oauth_client_id']
                 punchh_oauth_secret =  user_data_result['result']['punchh_oauth_secret']
 
                 api_result = mobile.fetch_mobile_user_balance(base_url=mobile_punchh_url, punchh_oauth_client_id=punchh_oauth_client_id,
                                                                 punchh_oauth_secret=punchh_oauth_secret,
-                                                                mobile_user_id_token=id_token, mobile_user_access_token=access_token)
+                                                                mobile_user_access_token=access_token)
 
                 print(user_views.fetch_mobile_user_balance_view(result=api_result))
                 return
